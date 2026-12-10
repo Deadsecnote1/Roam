@@ -158,6 +158,7 @@ export function HomeScreen() {
       {!query && region === 'All' ? (
         <ImageBackground
           source={require('../../../assets/destinations/hero.jpg')}
+          imageStyle={{ width: '100%', height: '100%' }}
           style={{ minHeight: 153, borderRadius: 18, overflow: 'hidden', justifyContent: 'center' }}
         >
           <LinearGradient

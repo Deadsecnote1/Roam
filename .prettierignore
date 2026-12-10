@@ -2,5 +2,6 @@ node_modules
 .expo
 dist
 dist-android
+dist-final
 coverage
 package-lock.json

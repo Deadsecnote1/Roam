@@ -33,7 +33,7 @@ export function CountryVisual({ country, height = 180 }: { country: Country; hei
       {photo ? (
         <Image
           source={photo}
-          style={StyleSheet.absoluteFill}
+          style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]}
           resizeMode="cover"
           accessibilityLabel={`Destination photograph: ${country.name}`}
         />
