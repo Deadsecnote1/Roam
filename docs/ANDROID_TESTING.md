@@ -37,6 +37,16 @@ npm run android:offline -- --device emulator-5554
 
 This is a release-variant build with the JavaScript and assets bundled into the APK. It does not start Metro and does not need Expo Go or an internet connection to load the app's own code. Initial sign-in and country download still require internet. The local APK uses the generated development signing key and is intended for testing, not a signed Play Store submission.
 
+The first native build is memory intensive. On this machine, keep the emulator closed during a completely fresh native compilation. The environment wrapper limits Gradle parallelism, runs Kotlin compilation in process, and avoids keeping the Gradle daemon alive afterward. Existing custom `GRADLE_OPTS` are respected. The initial build ran low on memory while the emulator was also open; subsequent verification builds were performed with it stopped.
+
+To build just the local emulator APK while the emulator is closed, after native project generation:
+
+```bash
+bash scripts/android-env.sh bash -c 'cd android && ./gradlew app:assembleRelease -PreactNativeArchitectures=x86_64 -Pkotlin.compiler.execution.strategy=in-process --max-workers=2 --no-daemon'
+```
+
+Then start the emulator, install `android/app/build/outputs/apk/release/app-release.apk` using adb, and launch Roam. The shorter `android:offline` command remains convenient for incremental builds with an emulator already running.
+
 The first verification build targets x86_64 for the local emulator. A phone may require a different architecture; use a normal all-architecture build or Expo build service for a distributable APK.
 
 For active development with Metro, use `npm run android`. For the Expo Go flow, use `npm run android:go`. Use the standalone app for the strict offline restart test.
