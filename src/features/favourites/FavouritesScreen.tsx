@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+import type { Country } from '../countries/model';
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useAppSelector } from '../../store/hooks';
@@ -13,11 +15,17 @@ import {
 } from '../../shared/components/ui';
 import { tokens, useTheme } from '../../shared/theme/theme';
 
+const EMPTY_FAVOURITES: Record<string, Country> = {};
+
 export function FavouritesScreen() {
   const { colors } = useTheme();
-  const countries = useAppSelector((state) =>
-    Object.values(state.favourites[String(state.auth.user?.id)] ?? {}),
-  ).sort((a, b) => a.name.localeCompare(b.name));
+  const saved = useAppSelector(
+    (state) => state.favourites[String(state.auth.user?.id)] ?? EMPTY_FAVOURITES,
+  );
+  const countries = useMemo(
+    () => Object.values(saved).sort((a, b) => a.name.localeCompare(b.name)),
+    [saved],
+  );
   return (
     <Screen insetTop={false} insetBottom={false}>
       <CountryList
