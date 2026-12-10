@@ -4,14 +4,15 @@
     "slug": "roam",
     "version": "1.0.0",
     "orientation": "default",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/roam-icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "roam",
     "plugins": [
       "expo-router",
       "expo-secure-store",
       "expo-font",
-      "expo-splash-screen"
+      "expo-splash-screen",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true
@@ -22,15 +23,14 @@
     "android": {
       "package": "com.thanushiyan.roam",
       "adaptiveIcon": {
-        "backgroundColor": "#F46B25",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#F56B2A",
+        "foregroundImage": "./assets/roam-adaptive-foreground.png",
+        "monochromeImage": "./assets/roam-adaptive-foreground.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png",
+      "favicon": "./assets/roam-favicon.png",
       "output": "single"
     }
   }

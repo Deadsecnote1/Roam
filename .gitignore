@@ -44,3 +44,4 @@ yarn-error.*
 coverage/
 playwright-report/
 test-results/
+dist-android/
