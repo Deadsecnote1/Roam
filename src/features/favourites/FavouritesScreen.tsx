@@ -19,7 +19,7 @@ export function FavouritesScreen() {
     Object.values(state.favourites[String(state.auth.user?.id)] ?? {}),
   ).sort((a, b) => a.name.localeCompare(b.name));
   return (
-    <Screen>
+    <Screen insetTop={false}>
       <CountryList
         countries={countries}
         header={

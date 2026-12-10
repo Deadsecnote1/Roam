@@ -24,7 +24,7 @@ export function ProfileScreen() {
   const updatedAt = useAppSelector((state) => state.catalog.updatedAt);
   const storageError = useAppSelector((state) => state.settings.storageError);
   return (
-    <Screen>
+    <Screen insetTop={false}>
       <ScrollView
         contentContainerStyle={{
           padding: 24,

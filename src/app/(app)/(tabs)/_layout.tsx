@@ -3,15 +3,16 @@ import { Icon } from '../../../shared/components/ui';
 import { useTheme } from '../../../shared/theme/theme';
 import { useAppSelector } from '../../../store/hooks';
 import { ConnectionBanner } from '../../../shared/components/ConnectionBanner';
-import { View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabsLayout() {
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   const count = useAppSelector(
     (state) => Object.keys(state.favourites[String(state.auth.user?.id)] ?? {}).length,
   );
   return (
-    <View style={{ flex: 1 }}>
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.background }}>
       <ConnectionBanner />
       <Tabs
         screenOptions={{
@@ -21,9 +22,9 @@ export default function TabsLayout() {
           tabBarStyle: {
             backgroundColor: colors.surface,
             borderTopColor: colors.border,
-            minHeight: 68,
+            height: 68 + insets.bottom,
             paddingTop: 8,
-            paddingBottom: 8,
+            paddingBottom: 8 + insets.bottom,
           },
           tabBarLabelStyle: { fontSize: 11, fontWeight: '600', paddingBottom: 5 },
           tabBarItemStyle: { minHeight: 48 },
@@ -60,6 +61,6 @@ export default function TabsLayout() {
           }}
         />
       </Tabs>
-    </View>
+    </SafeAreaView>
   );
 }

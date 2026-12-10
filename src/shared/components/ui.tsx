@@ -225,11 +225,11 @@ export function EmptyState({
     </View>
   );
 }
-export function Screen({ children }: { children: ReactNode }) {
+export function Screen({ children, insetTop = true }: { children: ReactNode; insetTop?: boolean }) {
   const { colors } = useTheme();
   return (
     <SafeAreaView
-      edges={['top', 'left', 'right']}
+      edges={insetTop ? ['top', 'left', 'right', 'bottom'] : ['left', 'right', 'bottom']}
       style={{ flex: 1, backgroundColor: colors.background }}
     >
       {children}
