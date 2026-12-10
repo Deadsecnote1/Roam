@@ -32,10 +32,10 @@ export const userSchema = z.object({
   lastName: z.string(),
   email: z.string(),
 });
-export const sessionSchema = z.object({
-  user: userSchema,
+export const sessionTokensSchema = z.object({
   accessToken: z.string().min(1),
   refreshToken: z.string().min(1),
 });
+export const sessionSchema = sessionTokensSchema.extend({ user: userSchema });
 export type User = z.infer<typeof userSchema>;
 export type Session = z.infer<typeof sessionSchema>;

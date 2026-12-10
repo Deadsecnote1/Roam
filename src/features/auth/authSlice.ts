@@ -1,10 +1,10 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { z } from 'zod';
 import { authRequest, ApiError } from './api';
 import {
   loginSchema,
   registerSchema,
   userSchema,
+  sessionTokensSchema,
   type LoginValues,
   type RegisterValues,
   type User,
@@ -41,7 +41,11 @@ export const login = createAsyncThunk<User, LoginValues, ThunkConfig>(
       const credentials = loginSchema.parse(values);
       const result = await authRequest('/auth/login', { ...credentials, expiresInMins: 60 });
       const user = userSchema.parse(result);
-      const tokens = z.object({ accessToken: z.string(), refreshToken: z.string() }).parse(result);
+      const tokenResult = sessionTokensSchema.safeParse(result);
+      if (!tokenResult.success) {
+        throw new Error('The sign-in service did not return a valid session. Please try again.');
+      }
+      const tokens = tokenResult.data;
       await saveSession({ user, ...tokens });
       sessionRevision += 1;
       return user;
@@ -98,14 +102,12 @@ export const revalidateSession = createAsyncThunk<User | null, void, ThunkConfig
       } catch (error) {
         if (!(error instanceof ApiError) || error.status !== 401) throw error;
         try {
-          const tokens = z
-            .object({ accessToken: z.string(), refreshToken: z.string() })
-            .parse(
-              await authRequest('/auth/refresh', {
-                refreshToken: session.refreshToken,
-                expiresInMins: 60,
-              }),
-            );
+          const tokens = sessionTokensSchema.parse(
+            await authRequest('/auth/refresh', {
+              refreshToken: session.refreshToken,
+              expiresInMins: 60,
+            }),
+          );
           if (revision !== sessionRevision) return rejectWithValue('Session changed.');
           await saveSession({ user: session.user, ...tokens });
           return session.user;

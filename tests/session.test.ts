@@ -20,3 +20,11 @@ test('a partial secure write cannot restore an authenticated session', async () 
   await expect(saveSession(session)).rejects.toThrow('Keystore unavailable');
   expect(await readSession()).toBeNull();
 });
+
+test('invalid tokens cannot overwrite an existing valid secure session', async () => {
+  await saveSession(session);
+  jest.mocked(SecureStore.setItemAsync).mockClear();
+  await expect(saveSession({ ...session, accessToken: '' })).rejects.toThrow();
+  expect(SecureStore.setItemAsync).not.toHaveBeenCalled();
+  expect(await readSession()).toEqual(session);
+});
