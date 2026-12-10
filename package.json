@@ -52,7 +52,8 @@
     "check": "npm run typecheck && npm run lint && npm test",
     "android:offline": "bash scripts/android-env.sh expo run:android --variant release --no-bundler",
     "android:emulator": "bash scripts/android-env.sh emulator -avd Roam_API_35 -memory 2048 -cores 4 -gpu auto",
-    "android:go": "bash scripts/android-env.sh expo start --android"
+    "android:go": "bash scripts/android-env.sh expo start --android",
+    "android:launch": "bash scripts/android-env.sh adb shell am start -n com.thanushiyan.roam/.MainActivity"
   },
   "private": true
 }
