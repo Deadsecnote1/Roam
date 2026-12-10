@@ -11,7 +11,7 @@ import {
   type ViewStyle,
   type TextInputProps,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import { useTheme, tokens } from '../theme/theme';
 
@@ -225,13 +225,21 @@ export function EmptyState({
     </View>
   );
 }
-export function Screen({ children, insetTop = true }: { children: ReactNode; insetTop?: boolean }) {
+export function Screen({
+  children,
+  insetTop = true,
+  insetBottom = true,
+}: {
+  children: ReactNode;
+  insetTop?: boolean;
+  insetBottom?: boolean;
+}) {
   const { colors } = useTheme();
+  const edges: Edge[] = ['left', 'right'];
+  if (insetTop) edges.push('top');
+  if (insetBottom) edges.push('bottom');
   return (
-    <SafeAreaView
-      edges={insetTop ? ['top', 'left', 'right', 'bottom'] : ['left', 'right', 'bottom']}
-      style={{ flex: 1, backgroundColor: colors.background }}
-    >
+    <SafeAreaView edges={edges} style={{ flex: 1, backgroundColor: colors.background }}>
       {children}
     </SafeAreaView>
   );

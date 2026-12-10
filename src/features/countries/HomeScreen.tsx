@@ -260,7 +260,7 @@ export function HomeScreen() {
       />
     );
   return (
-    <Screen insetTop={false}>
+    <Screen insetTop={false} insetBottom={false}>
       <CountryList
         countries={countries}
         header={header}
