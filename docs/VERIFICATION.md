@@ -1,6 +1,6 @@
 # Verification record
 
-Development date: **10 December 2026**. These results distinguish automated checks and browser observations from native-device checks that still need to be run.
+Development date: **10 December 2026**. These results distinguish automated checks, browser observations, and actual standalone Android emulator tests.
 
 ## Automated code checks
 
@@ -14,7 +14,7 @@ Development date: **10 December 2026**. These results distinguish automated chec
 | `npx expo export --platform android --output-dir dist-android` | Native Android JavaScript/Hermes bundle and assets exported successfully        |
 | `npx expo export --platform all --output-dir dist-final`       | Final Android, iOS and web bundles exported successfully after the visual fixes |
 
-An exported Android bundle is not an installed APK or an emulator run. SecureStore and AsyncStorage are mocked in Jest; those tests verify application logic, while the real native integrations still require the emulator checklist.
+An exported JavaScript bundle alone is not a native acceptance test. SecureStore and AsyncStorage are mocked in Jest; the standalone APK tests below additionally exercised their real Android implementations.
 
 ## Tests included
 
@@ -35,7 +35,7 @@ No authentication backend was substituted with a fake local login implementation
 
 A separate isolated Chromium browser was used to exercise the built app at mobile dimensions. Main app data was checked through the real UI and disk snapshot. Browser checks include online discovery, list/details favourites, offline navigation and local filtering, reconnection refresh, and a theme preference saved to disk. Full browser restart verification signs in again because the browser adapter deliberately keeps tokens in memory.
 
-Screenshots in `docs/screenshots` are browser-preview evidence, not emulator evidence. Errors encountered while adjusting browser selectors matched hidden background routes; selectors were scoped to the active screen before repeating the checks.
+Unprefixed screenshots in `docs/screenshots` are browser-preview evidence. Files prefixed with `android-` are real captures from the installed standalone app in the Android emulator. Errors encountered while adjusting browser selectors matched hidden background routes; selectors were scoped to the active screen before repeating the checks.
 
 | Browser scenario                              | Observed result                                                                                |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -51,17 +51,40 @@ Screenshots in `docs/screenshots` are browser-preview evidence, not emulator evi
 | Responsive layouts                            | Checked at 320px, 390px and 1280px; no document-wide horizontal overflow in the tested layouts |
 | Application runtime errors                    | None observed in the completed browser flow                                                    |
 
-## Still required on a native emulator/device
+## Standalone Android emulator results
 
-Android SDK/adb/emulator tools were not found in the development environment, so no emulator installation, native SecureStore execution, force-stop/reopen demonstration, APK signing, or device screenshot capture is claimed.
+A Pixel 7-profile emulator named `Roam_API_35` was created with Android 15/API 35, x86_64, and working KVM acceleration. Java 17 and the Android SDK/build tools were installed locally. A release-variant APK containing the JavaScript and assets was compiled, installed and launched without Expo Go or Metro.
 
-Follow the native manual checks in `ASSIGNMENT_CHECKLIST.md`, especially:
+The first cold build completed in 8m 9s. Incremental layout-fix builds completed in 36s and 32s. The APK targets x86_64 for this emulator; it is not an ARM phone build or a signed Play Store release.
 
-1. Sign in and download the catalogue while online.
-2. Save multiple favourites.
-3. Disable internet, force-stop and reopen the native app without clearing its data.
-4. Confirm local session restoration, the list, every favourite and country details remain usable.
-5. Modify favourites offline, restart again, then reconnect and observe refresh.
-6. Verify logout and Android Back, as well as remembered dark mode.
+| Native scenario                                | Observed result                                                                            |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Real sign-in and initial catalogue download    | Emily's authenticated name and all 250 countries displayed                                 |
+| Save countries online                          | Japan and Sri Lanka added to the wishlist                                                  |
+| Disable Wi-Fi and mobile data in airplane mode | Android reported no active default network; Roam showed its offline banner                 |
+| Fully stop/reopen the app offline              | A different process restored Emily, all 250 countries and both favourites                  |
+| Open a restored favourite offline              | Sri Lanka details included its capital, Sri Jayawardenepura Kotte                          |
+| Change favourites offline                      | Sri Lanka removed; France added from local search                                          |
+| Fully stop/reopen after offline edits          | France and Japan restored; Sri Lanka stayed removed                                        |
+| Restore connectivity                           | Offline banner disappeared and the saved catalogue update timestamp advanced automatically |
+| Native logout and Android Back                 | Login displayed; Back/relaunch did not restore a signed-out session                        |
+| Re-login to the same account                   | The two saved favourites remained                                                          |
+| Final build, fully stop/reopen offline again   | Session, 250 countries and France/Japan restored in another new process                    |
+| Runtime errors in the final process            | No AndroidRuntime or ReactNativeJS errors observed                                         |
 
-Public repository publication, a clean-clone verification after publishing, and the student's narrated video are submission tasks and have not been performed automatically.
+Process IDs and the actual before/after refresh timestamps, APK SHA-256, architecture and tested source revision are preserved in [NATIVE_TEST_RESULTS.json](NATIVE_TEST_RESULTS.json). No passwords or tokens are included in that record.
+
+The final app was left open on Favourites, with emulator internet disabled. The host computer's connection was not disabled. See [ANDROID_TESTING.md](ANDROID_TESTING.md) to repeat the test or restore emulator networking.
+
+### Findings corrected during native verification
+
+- Android's bottom navigation bar initially obscured the tab labels. Tab-bar height/padding now include the bottom inset.
+- The offline banner now sits inside the top safe area, and nested tab screens avoid duplicate top/bottom padding.
+- Native stack status-bar icon colours follow the app's theme.
+- The first cold build put pressure on host memory and the system killed a browser process. Subsequent builds were performed with the emulator stopped; the wrapper now limits build parallelism, uses in-process Kotlin compilation and avoids leaving the Gradle daemon running. No other user applications were deliberately closed.
+
+## Remaining broader submission checks
+
+Native dark-mode restart verification, another-account wishlist isolation, landscape/text-scaling/accessibility checks and a clean-clone verification should still be completed before submission. Unit coverage already includes theme restoration and per-user favourite isolation; those are separate from manual native observations.
+
+Public repository publication and the student's narrated video have not been performed automatically.

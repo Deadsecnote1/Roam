@@ -8,29 +8,27 @@ Roam uses a simpler KAYAK-inspired search-and-discovery layout: orange accents, 
 
 ## Run on Linux with an Android emulator
 
-Requirements: Node.js 22 LTS or a newer Expo-supported LTS release, npm, Android Studio, an Android SDK, and an Android Virtual Device. Dependencies and versions are pinned in `package-lock.json`.
+This computer now has the Android SDK, Java 17 and a Pixel 7 virtual device named **Roam_API_35** (Android 15, API 35). Roam's standalone x86_64 test APK is installed in it. No API keys or custom backend are required.
+
+Start the emulator if it is not already open:
 
 ```bash
 cd /home/thanushiyan/Desktop/Roam
-npm ci
-npm run android
+npm run android:emulator
 ```
 
-If the dependencies have already been installed, start with `npm run android`.
+In another terminal, open the installed app:
 
-1. Install Android Studio from [developer.android.com/studio](https://developer.android.com/studio).
-2. In SDK Manager, install Android SDK Platform-Tools and Android Emulator, and a supported Android SDK/system image.
-3. In Device Manager, create and start a Pixel-sized Android Virtual Device. Enable hardware virtualization/KVM on Linux for usable emulator performance.
-4. If Android Studio installed its SDK in the default location, add the following to your shell configuration and open a new terminal. Adjust the path if your SDK lives elsewhere.
+```bash
+cd /home/thanushiyan/Desktop/Roam
+npm run android:launch
+```
 
-   ```bash
-   export ANDROID_HOME="$HOME/Android/Sdk"
-   export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
-   ```
+You can also open **Roam** from the emulator's app launcher. The installed standalone app contains its own JavaScript and assets, so it can reopen without Metro, Expo Go or internet. Initial sign-in and country download need internet once.
 
-5. Check `adb devices` lists your emulator, then run `npm run android`. Expo CLI opens the app in Expo Go. If prompted, install the Expo Go version compatible with this project's SDK.
+For active development, `npm run android` builds a debug app and starts Metro. To rebuild a standalone app after changes, use `npm run android:offline -- --device emulator-5554`. The first cold build is memory intensive; close the emulator during the initial native compilation and follow the memory-safe procedure in [the Android testing guide](docs/ANDROID_TESTING.md). Subsequent builds reuse the native cache.
 
-The project uses **Expo SDK 58**, React Native, and Expo Router. SecureStore, NetInfo, AsyncStorage, and the other native modules used here are supported by the matching Expo Go runtime. No API keys or custom backend are required.
+On another computer or after a fresh clone, run `npm ci` and install a supported JDK, Android SDK/build tools, emulator and system image using Android Studio or Google's command-line tools. The project uses **Expo SDK 58**, React Native, and Expo Router. The environment wrapper detects the local SDK/JDK without changing shell profiles. See [the Android testing guide](docs/ANDROID_TESTING.md) for exact locations and commands.
 
 For a browser preview:
 
@@ -38,7 +36,7 @@ For a browser preview:
 npm run web
 ```
 
-**The assignment target is the native app.** On Android/iOS, tokens persist in SecureStore. The browser preview deliberately keeps tokens only in memory; refreshing the browser requires signing in again. Its country data, favourites, and theme still persist. Browser verification is not a substitute for the native offline-restart demonstration.
+**The assignment target is the native app.** On Android/iOS, tokens persist in SecureStore. The browser preview deliberately keeps tokens only in memory; refreshing the browser requires signing in again. Its country data, favourites, and theme still persist. Use the installed standalone Android app for the strict offline restart test.
 
 ## Demo sign-in and registration
 
@@ -141,19 +139,21 @@ See [verification notes](docs/VERIFICATION.md) for the exact checks run and nati
 
 ## Screenshots
 
-These screenshots are from the real app's browser preview at mobile dimensions. Replace or supplement them with emulator captures for final submission.
+These captures are from the installed standalone Android app on the Pixel 7 emulator. The offline screenshot was taken after a full app process restart with no active network. Additional browser preview images remain in `docs/screenshots`.
 
-| Login                                | Explore                            |
-| ------------------------------------ | ---------------------------------- |
-| ![Login](docs/screenshots/login.png) | ![Home](docs/screenshots/home.png) |
+| Login                                                | Explore                                            |
+| ---------------------------------------------------- | -------------------------------------------------- |
+| ![Android login](docs/screenshots/android-login.png) | ![Android Home](docs/screenshots/android-home.png) |
 
-| Details                                          | Favourites                                     |
-| ------------------------------------------------ | ---------------------------------------------- |
-| ![Country details](docs/screenshots/details.png) | ![Favourites](docs/screenshots/favourites.png) |
+| Details                                                          | Favourites                                                     |
+| ---------------------------------------------------------------- | -------------------------------------------------------------- |
+| ![Android country details](docs/screenshots/android-details.png) | ![Android Favourites](docs/screenshots/android-favourites.png) |
 
-| Offline twist                                    | Remembered dark mode                         |
-| ------------------------------------------------ | -------------------------------------------- |
-| ![Offline details](docs/screenshots/offline.png) | ![Dark mode](docs/screenshots/dark-mode.png) |
+| Offline after restart                                                         | Refreshed after reconnect                                                        |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| ![Offline favourites restored](docs/screenshots/android-offline-reopened.png) | ![Refreshed catalogue timestamp](docs/screenshots/android-profile-refreshed.png) |
+
+See [native test results](docs/VERIFICATION.md) for process-restart evidence and the remaining manual submission checks. The [browser dark-mode preview](docs/screenshots/dark-mode.png) illustrates the bonus theme feature.
 
 ## Git history and submission
 

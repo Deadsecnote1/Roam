@@ -1,0 +1,60 @@
+{
+  "initial_favourites": ["JPN", "LKA"],
+  "first_offline_restart": {
+    "pid_before": "3196",
+    "default_network": "none",
+    "pid_after": "3404",
+    "restored_user": "Emily",
+    "catalogue_count": 250,
+    "favourites_count": 2
+  },
+  "offline_details": {
+    "country": "LKA",
+    "capital": "Sri Jayawardenepura Kotte"
+  },
+  "offline_edits": {
+    "removed": "LKA",
+    "added": "FRA",
+    "expected_favourites": ["FRA", "JPN"]
+  },
+  "second_offline_restart": {
+    "pid_before": "3871",
+    "default_network": "none",
+    "pid_after": "4172",
+    "restored_favourites": ["FRA", "JPN"]
+  },
+  "reconnection": {
+    "before": "Your downloaded countries and favourites are available offline. Last updated 12/10/2026, 11:02:35 PM.",
+    "after": "Your downloaded countries and favourites are available offline. Last updated 12/10/2026, 11:05:15 PM.",
+    "automatic_refresh_verified": true
+  },
+  "final_offline_restart": {
+    "pid_before": "4172",
+    "pid_after": "5006",
+    "restored_user": "Emily",
+    "catalogue_count": 250,
+    "restored_favourites": ["FRA", "JPN"],
+    "default_network": "none"
+  },
+  "logout_and_android_back_verified": true,
+  "relogin_retains_favourites": true,
+  "verified_at": "2026-12-10T23:10:04.249209+05:30",
+  "device": {
+    "avd": "Roam_API_35",
+    "profile": "Pixel 7",
+    "android_version": "15",
+    "api_level": 35,
+    "serial": "emulator-5554"
+  },
+  "package": "com.thanushiyan.roam",
+  "build_variant": "release",
+  "source_commit": "ceaa7bf332a3b68bfe0986aafff66b3a9fde1905",
+  "apk_sha256": "cdd5c4e49e537d22066014e22c146c2cd1f70d4e5d23e1eece5782a0bcda390e",
+  "abis": ["x86_64"],
+  "metro_required": false,
+  "final_state": "Roam open on Favourites, emulator internet disabled",
+  "final_favourite_details_verified_offline": {
+    "FRA": "Paris",
+    "JPN": "Tokyo"
+  }
+}

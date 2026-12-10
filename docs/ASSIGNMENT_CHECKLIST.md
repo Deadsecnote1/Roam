@@ -37,19 +37,19 @@ Remembered **dark mode** in Profile. A component test is also included for quali
 
 ## Native manual acceptance checks
 
-These checks must be completed on the emulator/device; they are not claimed by the browser preview.
+Checked items were observed in the standalone Android emulator; see VERIFICATION.md. Unchecked items remain for broader native review.
 
 - [ ] Start from a clean app install; offline first-run explains the need to connect.
 - [ ] Invalid login and registration show useful errors without crashing.
-- [ ] Sign in using the public demo account and confirm the authenticated name.
+- [x] Sign in using the public demo account and confirm the authenticated name.
 - [ ] Browse cards, search by country/capital, apply a region filter and test no matches.
-- [ ] Open a country by ID and toggle its favourite status on both list and details.
-- [ ] Save at least two countries, disable emulator Wi-Fi and mobile data, then fully force-stop and reopen the app.
-- [ ] Confirm the previous session restores locally, the last catalogue remains, and every favourite opens offline.
-- [ ] Remove/add favourites while offline, force-stop again, and confirm those changes persist.
-- [ ] Reconnect and observe a refresh without duplicate cards or lost favourites.
+- [x] Open a country by ID and toggle its favourite status on both list and details.
+- [x] Save at least two countries, disable emulator Wi-Fi and mobile data, then fully force-stop and reopen the app.
+- [x] Confirm the previous session restores locally, the last catalogue remains, and every favourite opens offline.
+- [x] Remove/add favourites while offline, force-stop again, and confirm those changes persist.
+- [x] Reconnect and observe a refresh without duplicate cards or lost favourites.
 - [ ] Switch to dark mode, force-stop/reopen, and confirm the setting remains.
-- [ ] Sign out; Android Back must not reopen authenticated screens.
+- [x] Sign out; Android Back must not reopen authenticated screens.
 - [ ] Sign in again as the same user; favourites remain. Another demo user must have a separate wishlist.
 - [ ] Check a small screen, larger screen, landscape, keyboard display, text scaling and icon labels.
 - [ ] Ensure no token/password is written to AsyncStorage or application logs.

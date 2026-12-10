@@ -34,4 +34,12 @@ These are recorded as AI-made corrections, not falsely attributed to the student
 - Add any further correction you personally make, with a concrete before/after description and reason.
 - Record the final tools actually used and remove any inaccurate statement from this record.
 
-No personal code review, native-device result, public repository upload, or narrated video is claimed on the student's behalf.
+Native emulator results actually observed by Codex are recorded in `docs/VERIFICATION.md` and `docs/NATIVE_TEST_RESULTS.json`. No personal student code review, public repository upload, or narrated video is claimed on the student's behalf.
+
+## Android setup and native verification follow-up
+
+At the student's request, Codex installed local Android tools and Java, created a Pixel emulator, compiled a standalone x86_64 APK, and exercised real native persistence. It verified full-process offline restoration, offline favourite edits surviving another restart, reconnection refresh, and logout/re-login behaviour. Native screenshots and a record of process IDs and catalogue timestamps were saved.
+
+Native screenshots exposed system-bar overlap and duplicate safe-area padding that the browser preview had not revealed. Codex corrected the screen insets and status-bar styles, rebuilt the APK, and repeated the native checks. These are AI-made implementation corrections. The student should review and explain them in the walkthrough.
+
+The first cold build caused memory pressure while the emulator was open. Subsequent builds ran with the emulator stopped, and conservative build settings were added. This limitation is documented in the Android testing guide.
