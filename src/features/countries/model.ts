@@ -23,7 +23,9 @@ const apiCountrySchema = z.object({
   capital: z.array(z.string()).optional(),
   region: z.string().optional(),
   population: z.number().optional(),
-  currencies: z.record(z.string(), z.object({ name: z.string(), symbol: z.string().optional() })).optional(),
+  currencies: z
+    .record(z.string(), z.object({ name: z.string(), symbol: z.string().optional() }))
+    .optional(),
   languages: z.record(z.string(), z.string()).optional(),
   area: z.number().optional(),
   timezones: z.array(z.string()).optional(),
@@ -39,7 +41,9 @@ export function normalizeCountry(input: unknown): Country {
     capital: raw.capital?.join(', ') || 'Not listed',
     region: raw.region || 'Other',
     population: raw.population ?? 0,
-    currencies: Object.values(raw.currencies ?? {}).map((item) => item.symbol ? `${item.name} (${item.symbol})` : item.name),
+    currencies: Object.values(raw.currencies ?? {}).map((item) =>
+      item.symbol ? `${item.name} (${item.symbol})` : item.name,
+    ),
     languages: Object.values(raw.languages ?? {}),
     area: raw.area ?? 0,
     timezones: raw.timezones ?? [],
@@ -49,16 +53,27 @@ export function normalizeCountry(input: unknown): Country {
 export function normalizeCountries(input: unknown): Country[] {
   const countries = z.array(z.unknown()).parse(input).map(normalizeCountry);
   if (!countries.length) throw new Error('The country service returned an empty catalogue.');
-  return [...new Map(countries.map((country) => [country.id, country])).values()]
-    .sort((a, b) => a.name.localeCompare(b.name));
+  return [...new Map(countries.map((country) => [country.id, country])).values()].sort((a, b) =>
+    a.name.localeCompare(b.name),
+  );
 }
 
 export function filterCountries(countries: Country[], query: string, region: string): Country[] {
   const search = query.trim().toLocaleLowerCase();
-  return countries.filter((country) =>
-    (region === 'All' || country.region === region) &&
-    (!search || `${country.name} ${country.capital} ${country.id}`.toLocaleLowerCase().includes(search)),
+  return countries.filter(
+    (country) =>
+      (region === 'All' || country.region === region) &&
+      (!search ||
+        `${country.name} ${country.capital} ${country.id}`.toLocaleLowerCase().includes(search)),
   );
 }
 
-export const REGIONS = ['All', 'Asia', 'Europe', 'Americas', 'Africa', 'Oceania', 'Antarctic'] as const;
+export const REGIONS = [
+  'All',
+  'Asia',
+  'Europe',
+  'Americas',
+  'Africa',
+  'Oceania',
+  'Antarctic',
+] as const;

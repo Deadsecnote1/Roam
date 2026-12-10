@@ -13,7 +13,10 @@ const catalogSlice = createSlice({
   initialState: initialCatalog,
   reducers: {
     catalogRestored: (_state, action: PayloadAction<CatalogState>) => action.payload,
-    catalogueReceived: (state, action: PayloadAction<{ countries: Country[]; updatedAt: string }>) => {
+    catalogueReceived: (
+      state,
+      action: PayloadAction<{ countries: Country[]; updatedAt: string }>,
+    ) => {
       // Details and favourites remain available even if a later list omits an item.
       for (const country of action.payload.countries) state.entities[country.id] = country;
       state.ids = action.payload.countries.map((country) => country.id);

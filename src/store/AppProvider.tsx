@@ -18,12 +18,16 @@ function Runtime() {
   const online = useAppSelector((state) => state.connectivity.online);
   const userId = useAppSelector((state) => state.auth.user?.id);
   useGetCountriesQuery(undefined, { skip: !userId || !online, refetchOnMountOrArgChange: true });
-  useEffect(() => NetInfo.addEventListener((network) => {
-    const next = network.isConnected !== false && network.isInternetReachable !== false;
-    const wasOnline = app.store.getState().connectivity.online;
-    dispatch(connectivityChanged(next));
-    if (next && !wasOnline) dispatch(countriesApi.util.invalidateTags(['Countries']));
-  }), [dispatch]);
+  useEffect(
+    () =>
+      NetInfo.addEventListener((network) => {
+        const next = network.isConnected !== false && network.isInternetReachable !== false;
+        const wasOnline = app.store.getState().connectivity.online;
+        dispatch(connectivityChanged(next));
+        if (next && !wasOnline) dispatch(countriesApi.util.invalidateTags(['Countries']));
+      }),
+    [dispatch],
+  );
   useEffect(() => {
     if (online && userId) void dispatch(revalidateSession());
   }, [online, userId, dispatch]);
@@ -43,13 +47,45 @@ function Boot({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [fontsLoaded, fontError] = useFonts(Feather.font);
   const { colors } = useTheme();
-  useEffect(() => { let active = true; void app.bootstrap().finally(() => { if (active) setReady(true); }); return () => { active = false; }; }, []);
-  if (!ready || (!fontsLoaded && !fontError)) return <View style={{ flex: 1, backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center', gap: 24 }}>
-    <Brand /><ActivityIndicator color={colors.accent} /><AppText muted>Getting your next adventure ready.</AppText>
-  </View>;
-  return <><Runtime />{children}</>;
+  useEffect(() => {
+    let active = true;
+    void app.bootstrap().finally(() => {
+      if (active) setReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  if (!ready || (!fontsLoaded && !fontError))
+    return (
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: colors.background,
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: 24,
+        }}
+      >
+        <Brand />
+        <ActivityIndicator color={colors.accent} />
+        <AppText muted>Getting your next adventure ready.</AppText>
+      </View>
+    );
+  return (
+    <>
+      <Runtime />
+      {children}
+    </>
+  );
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  return <Provider store={app.store}><SafeAreaProvider><Boot>{children}</Boot></SafeAreaProvider></Provider>;
+  return (
+    <Provider store={app.store}>
+      <SafeAreaProvider>
+        <Boot>{children}</Boot>
+      </SafeAreaProvider>
+    </Provider>
+  );
 }

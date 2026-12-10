@@ -5,7 +5,11 @@ import { Field } from '../src/shared/components/ui';
 
 test('a password field exposes an accessible visibility control and displays validation feedback', async () => {
   const { store } = makeStore();
-  await render(<Provider store={store}><Field label="Password" value="secret" secureTextEntry error="Use at least 8 characters." /></Provider>);
+  await render(
+    <Provider store={store}>
+      <Field label="Password" value="secret" secureTextEntry error="Use at least 8 characters." />
+    </Provider>,
+  );
   expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(true);
   await fireEvent.press(screen.getByLabelText('Show password'));
   expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(false);

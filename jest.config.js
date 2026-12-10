@@ -6,5 +6,11 @@ module.exports = {
   },
   setupFilesAfterEnv: ['<rootDir>/tests/setup.ts'],
   testMatch: ['<rootDir>/tests/**/*.test.ts', '<rootDir>/tests/**/*.test.tsx'],
-  collectCoverageFrom: ['src/features/**/*Slice.ts', 'src/features/**/model.ts', 'src/features/auth/validation.ts', 'src/shared/storage/*.ts', '!src/shared/storage/*.web.ts'],
+  collectCoverageFrom: [
+    'src/features/**/*Slice.ts',
+    'src/features/**/model.ts',
+    'src/features/auth/validation.ts',
+    'src/shared/storage/*.ts',
+    '!src/shared/storage/*.web.ts',
+  ],
 };

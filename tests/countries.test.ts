@@ -1,4 +1,8 @@
-import { filterCountries, normalizeCountries, normalizeCountry } from '../src/features/countries/model';
+import {
+  filterCountries,
+  normalizeCountries,
+  normalizeCountry,
+} from '../src/features/countries/model';
 import { japan, italy, rawJapan } from './fixtures';
 
 test('normalizer tolerates missing optional API fields', () => {

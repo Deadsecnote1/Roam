@@ -3,7 +3,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { clearSession, readSession, saveSession } from '../src/shared/storage/session';
 import { session } from './fixtures';
 
-beforeEach(async () => { await clearSession(); jest.clearAllMocks(); });
+beforeEach(async () => {
+  await clearSession();
+  jest.clearAllMocks();
+});
 test('tokens survive secure-storage restoration and logout clears them', async () => {
   await saveSession(session);
   expect(await readSession()).toEqual(session);

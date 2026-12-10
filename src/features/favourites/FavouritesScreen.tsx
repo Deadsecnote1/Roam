@@ -2,20 +2,71 @@ import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useAppSelector } from '../../store/hooks';
 import { CountryList } from '../countries/CountryList';
-import { AppText, Brand, Button, EmptyState, Icon, Screen, textStyles } from '../../shared/components/ui';
+import {
+  AppText,
+  Brand,
+  Button,
+  EmptyState,
+  Icon,
+  Screen,
+  textStyles,
+} from '../../shared/components/ui';
 import { useTheme } from '../../shared/theme/theme';
 
 export function FavouritesScreen() {
   const { colors } = useTheme();
-  const countries = useAppSelector((state) => Object.values(state.favourites[String(state.auth.user?.id)] ?? {}))
-    .sort((a, b) => a.name.localeCompare(b.name));
-  return <Screen><CountryList countries={countries} header={<View style={{ gap: 24, paddingVertical: 24 }}>
-    <Brand small />
-    <View style={{ gap: 9 }}><AppText style={[textStyles.eyebrow, { color: colors.accent }]}>KEEP THE PLACES THAT CALL YOU</AppText>
-      <AppText style={textStyles.display}>Your someday list.</AppText><AppText muted>{countries.length} saved {countries.length === 1 ? 'place' : 'places'}. A little closer to going.</AppText>
-    </View>
-    <View style={{ flexDirection: 'row', gap: 7, alignItems: 'center', backgroundColor: colors.greenSoft, padding: 13, borderRadius: 10 }}>
-      <Icon name="check-circle" size={16} color={colors.green} /><AppText style={{ color: colors.green, fontSize: 12, flex: 1 }}>Your favourites are saved on this device for offline exploring.</AppText>
-    </View>
-  </View>} empty={<EmptyState icon="heart" title="A world of possibilities." description="Tap the heart on any country to start your travel wishlist. Your saved places will be here, even offline." action={<Button title="Find your somewhere" icon="compass" onPress={() => router.navigate('/')} />} />} /></Screen>;
+  const countries = useAppSelector((state) =>
+    Object.values(state.favourites[String(state.auth.user?.id)] ?? {}),
+  ).sort((a, b) => a.name.localeCompare(b.name));
+  return (
+    <Screen>
+      <CountryList
+        countries={countries}
+        header={
+          <View style={{ gap: 24, paddingVertical: 24 }}>
+            <Brand small />
+            <View style={{ gap: 9 }}>
+              <AppText style={[textStyles.eyebrow, { color: colors.accent }]}>
+                KEEP THE PLACES THAT CALL YOU
+              </AppText>
+              <AppText style={textStyles.display}>Your someday list.</AppText>
+              <AppText muted>
+                {countries.length} saved {countries.length === 1 ? 'place' : 'places'}. A little
+                closer to going.
+              </AppText>
+            </View>
+            <View
+              style={{
+                flexDirection: 'row',
+                gap: 7,
+                alignItems: 'center',
+                backgroundColor: colors.greenSoft,
+                padding: 13,
+                borderRadius: 10,
+              }}
+            >
+              <Icon name="check-circle" size={16} color={colors.green} />
+              <AppText style={{ color: colors.green, fontSize: 12, flex: 1 }}>
+                Your favourites are saved on this device for offline exploring.
+              </AppText>
+            </View>
+          </View>
+        }
+        empty={
+          <EmptyState
+            icon="heart"
+            title="A world of possibilities."
+            description="Tap the heart on any country to start your travel wishlist. Your saved places will be here, even offline."
+            action={
+              <Button
+                title="Find your somewhere"
+                icon="compass"
+                onPress={() => router.navigate('/')}
+              />
+            }
+          />
+        }
+      />
+    </Screen>
+  );
 }
