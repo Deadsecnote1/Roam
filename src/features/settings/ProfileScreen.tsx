@@ -11,7 +11,7 @@ import {
   Screen,
   textStyles,
 } from '../../shared/components/ui';
-import { useTheme } from '../../shared/theme/theme';
+import { tokens, useTheme } from '../../shared/theme/theme';
 
 export function ProfileScreen() {
   const dispatch = useAppDispatch();
@@ -27,7 +27,7 @@ export function ProfileScreen() {
     <Screen insetTop={false} insetBottom={false}>
       <ScrollView
         contentContainerStyle={{
-          padding: 24,
+          padding: tokens.space.xl,
           gap: 26,
           maxWidth: 700,
           width: '100%',
@@ -36,7 +36,7 @@ export function ProfileScreen() {
         }}
       >
         <Brand small />
-        <View style={{ gap: 8 }}>
+        <View style={{ gap: tokens.space.sm }}>
           <AppText style={[textStyles.eyebrow, { color: colors.accent }]}>
             YOUR OWN LITTLE CORNER
           </AppText>
@@ -50,10 +50,10 @@ export function ProfileScreen() {
             borderColor: colors.border,
             borderRadius: 18,
             padding: 22,
-            gap: 8,
+            gap: tokens.space.sm,
           }}
         >
-          <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+          <View style={{ flexDirection: 'row', gap: tokens.space.md, alignItems: 'center' }}>
             <View
               style={{
                 backgroundColor: colors.greenSoft,
@@ -67,19 +67,19 @@ export function ProfileScreen() {
               <Icon name="user" color={colors.green} size={24} />
             </View>
             <View style={{ flex: 1 }}>
-              <AppText style={{ fontSize: 18, fontWeight: '700' }}>
+              <AppText style={{ fontSize: tokens.type.subtitle, fontWeight: '700' }}>
                 {user?.firstName} {user?.lastName}
               </AppText>
-              <AppText muted style={{ fontSize: 12 }}>
+              <AppText muted style={{ fontSize: tokens.type.caption }}>
                 @{user?.username}
               </AppText>
             </View>
           </View>
-          <AppText muted style={{ fontSize: 12, marginTop: 6 }}>
+          <AppText muted style={{ fontSize: tokens.type.caption, marginTop: 6 }}>
             {user?.email}
           </AppText>
         </View>
-        <View style={{ flexDirection: 'row', gap: 12 }}>
+        <View style={{ flexDirection: 'row', gap: tokens.space.md }}>
           {[
             [String(count), 'saved places'],
             [String(downloaded), 'countries on device'],
@@ -95,16 +95,25 @@ export function ProfileScreen() {
               }}
             >
               <AppText
-                style={{ fontSize: 30, lineHeight: 35, fontWeight: '700', color: colors.green }}
+                style={{
+                  fontSize: tokens.type.brand,
+                  lineHeight: 35,
+                  fontWeight: '700',
+                  color: colors.green,
+                }}
               >
                 {value}
               </AppText>
-              <AppText style={{ fontSize: 11, color: colors.green }}>{label}</AppText>
+              <AppText style={{ fontSize: tokens.type.label, color: colors.green }}>
+                {label}
+              </AppText>
             </View>
           ))}
         </View>
-        <View style={{ gap: 16 }}>
-          <AppText style={{ fontSize: 20, fontWeight: '700' }}>A little more you</AppText>
+        <View style={{ gap: tokens.space.lg }}>
+          <AppText style={{ fontSize: tokens.type.section, fontWeight: '700' }}>
+            A little more you
+          </AppText>
           <View
             style={{
               backgroundColor: colors.surface,
@@ -114,18 +123,19 @@ export function ProfileScreen() {
               padding: 18,
               flexDirection: 'row',
               alignItems: 'center',
-              gap: 12,
+              gap: tokens.space.md,
               minHeight: 76,
             }}
           >
             <Icon name={mode === 'dark' ? 'moon' : 'sun'} color={colors.accent} />
             <View style={{ flex: 1 }}>
               <AppText style={{ fontWeight: '600' }}>Dark mode</AppText>
-              <AppText muted style={{ fontSize: 11 }}>
+              <AppText muted style={{ fontSize: tokens.type.label }}>
                 Remembered for your next visit
               </AppText>
             </View>
             <Switch
+              style={{ minHeight: tokens.touch, minWidth: tokens.touch }}
               accessibilityLabel="Dark mode"
               value={mode === 'dark'}
               onValueChange={(dark) => {
@@ -136,8 +146,10 @@ export function ProfileScreen() {
             />
           </View>
         </View>
-        <View style={{ gap: 12 }}>
-          <AppText style={{ fontSize: 20, fontWeight: '700' }}>Ready for the road</AppText>
+        <View style={{ gap: tokens.space.md }}>
+          <AppText style={{ fontSize: tokens.type.section, fontWeight: '700' }}>
+            Ready for the road
+          </AppText>
           <Notice tone={storageError ? 'error' : 'success'}>
             {storageError ??
               (downloaded
@@ -168,7 +180,7 @@ export function ProfileScreen() {
           disabled={validating}
           onPress={() => void dispatch(logout())}
         />
-        <AppText muted style={{ textAlign: 'center', fontSize: 11 }}>
+        <AppText muted style={{ textAlign: 'center', fontSize: tokens.type.label }}>
           Roam 1.0 · Made for the curious{'\n'}Your wishlist stays on this device after sign-out.
         </AppText>
       </ScrollView>

@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router';
 import { Icon } from '../../../shared/components/ui';
-import { useTheme } from '../../../shared/theme/theme';
+import { tokens, useTheme } from '../../../shared/theme/theme';
 import { useAppSelector } from '../../../store/hooks';
 import { ConnectionBanner } from '../../../shared/components/ConnectionBanner';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -23,11 +23,11 @@ export default function TabsLayout() {
             backgroundColor: colors.surface,
             borderTopColor: colors.border,
             height: 68 + insets.bottom,
-            paddingTop: 8,
-            paddingBottom: 8 + insets.bottom,
+            paddingTop: tokens.space.sm,
+            paddingBottom: tokens.space.sm + insets.bottom,
           },
-          tabBarLabelStyle: { fontSize: 11, fontWeight: '600', paddingBottom: 5 },
-          tabBarItemStyle: { minHeight: 48 },
+          tabBarLabelStyle: { fontSize: tokens.type.label, fontWeight: '600', paddingBottom: 5 },
+          tabBarItemStyle: { minHeight: tokens.touch },
           sceneStyle: { backgroundColor: colors.background },
         }}
       >

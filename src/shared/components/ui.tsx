@@ -137,7 +137,7 @@ export function Field({
   const [visible, setVisible] = useState(false);
   return (
     <View style={{ gap: 6 }}>
-      <AppText style={{ fontWeight: '600', fontSize: 13 }}>{label}</AppText>
+      <AppText style={{ fontWeight: '600', fontSize: tokens.type.helper }}>{label}</AppText>
       <View
         style={[
           styles.inputRow,
@@ -161,7 +161,10 @@ export function Field({
         ) : null}
       </View>
       {error ? (
-        <AppText accessibilityRole="alert" style={{ color: colors.danger, fontSize: 12 }}>
+        <AppText
+          accessibilityRole="alert"
+          style={{ color: colors.danger, fontSize: tokens.type.caption }}
+        >
           {error}
         </AppText>
       ) : null}
@@ -196,7 +199,9 @@ export function Notice({
         color={tone === 'success' ? colors.green : colors.muted}
         size={18}
       />
-      <AppText style={{ flex: 1, fontSize: 13, lineHeight: 20 }}>{children}</AppText>
+      <AppText style={{ flex: 1, fontSize: tokens.type.helper, lineHeight: 20 }}>
+        {children}
+      </AppText>
     </View>
   );
 }
@@ -252,7 +257,7 @@ export function Brand({ small = false }: { small?: boolean }) {
         style={{
           width: small ? 30 : 36,
           height: small ? 30 : 36,
-          borderRadius: 10,
+          borderRadius: tokens.radius.sm,
           backgroundColor: colors.accentFill,
           alignItems: 'center',
           justifyContent: 'center',
@@ -262,13 +267,13 @@ export function Brand({ small = false }: { small?: boolean }) {
       </View>
       <AppText
         style={{
-          fontSize: small ? 25 : 30,
+          fontSize: small ? tokens.type.brandSmall : tokens.type.brand,
           fontWeight: '900',
           lineHeight: 38,
           letterSpacing: -1.5,
         }}
       >
-        roam<AppText style={{ color: colors.accentFill, fontSize: 30 }}>.</AppText>
+        roam<AppText style={{ color: colors.accentFill, fontSize: tokens.type.brand }}>.</AppText>
       </AppText>
     </View>
   );
@@ -286,7 +291,7 @@ export const textStyles = StyleSheet.create({
     letterSpacing: -0.6,
     fontWeight: '700',
   } as TextStyle,
-  eyebrow: { fontSize: 11, letterSpacing: 1.8, fontWeight: '700' } as TextStyle,
+  eyebrow: { fontSize: tokens.type.label, letterSpacing: 1.8, fontWeight: '700' } as TextStyle,
 });
 const styles = StyleSheet.create({
   button: {
@@ -298,7 +303,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 10,
     paddingHorizontal: 18,
-    paddingVertical: 12,
+    paddingVertical: tokens.space.md,
   },
   iconButton: {
     width: tokens.touch,
@@ -316,7 +321,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     overflow: 'hidden',
   },
-  input: { paddingHorizontal: 14, paddingVertical: 14, fontSize: 15, flex: 1, minWidth: 0 },
+  input: {
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+    fontSize: tokens.type.body,
+    flex: 1,
+    minWidth: 0,
+  },
   notice: {
     padding: 14,
     flexDirection: 'row',
@@ -328,9 +339,9 @@ const styles = StyleSheet.create({
   emptyIcon: {
     width: 72,
     height: 72,
-    borderRadius: 24,
+    borderRadius: tokens.radius.lg,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  title: { fontSize: 21, fontWeight: '700', textAlign: 'center' },
+  title: { fontSize: tokens.type.cardTitle, fontWeight: '700', textAlign: 'center' },
 });

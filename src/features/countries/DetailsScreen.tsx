@@ -16,7 +16,7 @@ import {
   type IconName,
 } from '../../shared/components/ui';
 import { ConnectionBanner } from '../../shared/components/ConnectionBanner';
-import { useTheme } from '../../shared/theme/theme';
+import { tokens, useTheme } from '../../shared/theme/theme';
 
 export function DetailsScreen() {
   const params = useLocalSearchParams<{ countryCode: string }>();
@@ -58,26 +58,26 @@ export function DetailsScreen() {
       <ConnectionBanner />
       <ScrollView
         contentContainerStyle={{
-          padding: 24,
+          padding: tokens.space.xl,
           width: '100%',
           maxWidth: 900,
           alignSelf: 'center',
           paddingBottom: 40,
-          gap: 24,
+          gap: tokens.space.xl,
         }}
       >
         <View
           style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
         >
           <IconButton icon="arrow-left" label="Go back" onPress={back} />
-          <AppText muted style={{ fontSize: 12 }}>
+          <AppText muted style={{ fontSize: tokens.type.caption }}>
             A CLOSER LOOK
           </AppText>
           {country ? <FavouriteButton country={country} /> : <View style={{ width: 48 }} />}
         </View>
         {!country ? (
           isFetching ? (
-            <View style={{ padding: 70, alignItems: 'center', gap: 16 }}>
+            <View style={{ padding: 70, alignItems: 'center', gap: tokens.space.lg }}>
               <ActivityIndicator color={colors.accent} />
               <AppText muted>Getting to know this place…</AppText>
             </View>
@@ -106,9 +106,9 @@ export function DetailsScreen() {
               <AppText muted>{country.officialName}</AppText>
             </View>
             {isFetching ? (
-              <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+              <View style={{ flexDirection: 'row', gap: tokens.space.sm, alignItems: 'center' }}>
                 <ActivityIndicator size="small" color={colors.accent} />
-                <AppText muted style={{ fontSize: 12 }}>
+                <AppText muted style={{ fontSize: tokens.type.caption }}>
                   Refreshing country details…
                 </AppText>
               </View>
@@ -130,10 +130,10 @@ export function DetailsScreen() {
               />
             ) : null}
             <View style={{ gap: 14 }}>
-              <AppText style={{ fontSize: 21, fontWeight: '700' }}>
+              <AppText style={{ fontSize: tokens.type.cardTitle, fontWeight: '700' }}>
                 Get to know {country.name}
               </AppText>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: tokens.space.md }}>
                 {facts.map(([icon, label, value]) => (
                   <View
                     key={label}
@@ -147,11 +147,17 @@ export function DetailsScreen() {
                       gap: 9,
                     }}
                   >
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <View
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: tokens.space.sm }}
+                    >
                       <Icon name={icon} size={15} color={colors.green} />
                       <AppText
                         muted
-                        style={{ fontSize: 10, fontWeight: '600', letterSpacing: 1.1 }}
+                        style={{
+                          fontSize: tokens.type.fine,
+                          fontWeight: '600',
+                          letterSpacing: 1.1,
+                        }}
                       >
                         {label}
                       </AppText>
@@ -168,7 +174,7 @@ export function DetailsScreen() {
                 if (user) dispatch(favouriteToggled({ userId: user.id, country }));
               }}
             />
-            <AppText muted style={{ fontSize: 11, textAlign: 'center' }}>
+            <AppText muted style={{ fontSize: tokens.type.label, textAlign: 'center' }}>
               Country information from REST Countries. Saved for your next adventure.
             </AppText>
           </>

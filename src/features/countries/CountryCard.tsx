@@ -3,7 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { router } from 'expo-router';
 import type { Country } from './model';
-import { useTheme } from '../../shared/theme/theme';
+import { tokens, useTheme } from '../../shared/theme/theme';
 import { AppText, Icon, IconButton } from '../../shared/components/ui';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { favouriteToggled } from '../favourites/favouritesSlice';
@@ -77,12 +77,12 @@ export function CountryVisual({ country, height = 180 }: { country: Country; hei
           backgroundColor: photo ? 'rgba(255,255,255,0.94)' : colors.surface,
           borderRadius: 6,
           paddingHorizontal: 9,
-          paddingVertical: 4,
+          paddingVertical: tokens.space.xs,
         }}
       >
         <AppText
           style={{
-            fontSize: 10,
+            fontSize: tokens.type.fine,
             lineHeight: 16,
             fontWeight: '700',
             letterSpacing: 1,
@@ -111,7 +111,10 @@ export function FavouriteButton({ country }: { country: Country }) {
       onPress={() => {
         if (user) dispatch(favouriteToggled({ userId: user.id, country }));
       }}
-      style={{ borderRadius: 24, backgroundColor: saved ? colors.accentSoft : colors.surface }}
+      style={{
+        borderRadius: tokens.radius.lg,
+        backgroundColor: saved ? colors.accentSoft : colors.surface,
+      }}
     />
   );
 }
@@ -128,16 +131,21 @@ export function CountryCard({ country }: { country: Country }) {
         }
       >
         <CountryVisual country={country} />
-        <View style={{ padding: 16, gap: 7 }}>
+        <View style={{ padding: tokens.space.lg, gap: 7 }}>
           <AppText
             numberOfLines={1}
-            style={{ fontSize: 21, fontWeight: '700', letterSpacing: -0.4, paddingRight: 44 }}
+            style={{
+              fontSize: tokens.type.cardTitle,
+              fontWeight: '700',
+              letterSpacing: -0.4,
+              paddingRight: 44,
+            }}
           >
             {country.name}
           </AppText>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingRight: 34 }}>
             <Icon name="map-pin" size={13} color={colors.muted} />
-            <AppText muted numberOfLines={1} style={{ fontSize: 12 }}>
+            <AppText muted numberOfLines={1} style={{ fontSize: tokens.type.caption }}>
               {country.capital}
             </AppText>
           </View>
@@ -145,14 +153,14 @@ export function CountryCard({ country }: { country: Country }) {
             style={{
               borderTopWidth: 1,
               borderColor: colors.border,
-              marginTop: 8,
+              marginTop: tokens.space.sm,
               paddingTop: 11,
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-between',
             }}
           >
-            <AppText muted style={{ fontSize: 11 }}>
+            <AppText muted style={{ fontSize: tokens.type.label }}>
               A new place to get to know
             </AppText>
             <Icon name="arrow-up-right" size={17} color={colors.accent} />
@@ -167,5 +175,5 @@ export function CountryCard({ country }: { country: Country }) {
 }
 const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: 18, overflow: 'hidden', flex: 1 },
-  circle: { borderWidth: 1, borderRadius: 999, position: 'absolute' },
+  circle: { borderWidth: 1, borderRadius: tokens.radius.pill, position: 'absolute' },
 });

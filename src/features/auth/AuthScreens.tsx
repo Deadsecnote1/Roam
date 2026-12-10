@@ -26,7 +26,7 @@ import {
   Screen,
   textStyles,
 } from '../../shared/components/ui';
-import { useTheme } from '../../shared/theme/theme';
+import { tokens, useTheme } from '../../shared/theme/theme';
 
 function AuthFrame({
   children,
@@ -65,14 +65,18 @@ function AuthFrame({
                   <AppText style={styles.whiteBrand}>roam.</AppText>
                 </View>
               </View>
-              <View style={{ padding: wide ? 44 : 24, gap: 12 }}>
+              <View style={{ padding: wide ? 44 : 24, gap: tokens.space.md }}>
                 <AppText style={[textStyles.eyebrow, { color: '#E2EEDC' }]}>
                   LESS SCROLLING. MORE EXPLORING.
                 </AppText>
                 <AppText
                   style={[
                     textStyles.display,
-                    { color: '#FFFFFF', fontSize: wide ? 52 : 30, lineHeight: wide ? 57 : 35 },
+                    {
+                      color: '#FFFFFF',
+                      fontSize: wide ? tokens.type.heroWide : tokens.type.brand,
+                      lineHeight: wide ? 57 : 35,
+                    },
                   ]}
                 >
                   A little curiosity.{'\n'}A whole world.
@@ -95,7 +99,7 @@ function AuthFrame({
             >
               <View style={{ width: '100%', maxWidth: 410, alignSelf: 'center', gap: 22 }}>
                 {wide ? <Brand small /> : null}
-                <View style={{ gap: 8 }}>
+                <View style={{ gap: tokens.space.sm }}>
                   <AppText style={textStyles.title}>
                     {registering ? 'Your next chapter starts here.' : 'Welcome, explorer.'}
                   </AppText>
@@ -115,7 +119,7 @@ function AuthFrame({
                   }}
                 >
                   <Icon name="globe" size={14} color={colors.muted} />
-                  <AppText muted style={{ fontSize: 11 }}>
+                  <AppText muted style={{ fontSize: tokens.type.label }}>
                     A world of places. Ready to go offline.
                   </AppText>
                 </View>
@@ -149,7 +153,7 @@ export function LoginScreen() {
         </Notice>
       ) : null}
       {error ? <Notice tone="error">{error}</Notice> : null}
-      <View style={{ gap: 16 }}>
+      <View style={{ gap: tokens.space.lg }}>
         <Controller
           control={control}
           name="username"
@@ -192,9 +196,18 @@ export function LoginScreen() {
           onPress={() => void handleSubmit((values) => dispatch(login(values)))()}
         />
       </View>
-      <View style={{ backgroundColor: colors.accentSoft, borderRadius: 12, padding: 16, gap: 7 }}>
-        <AppText style={{ fontWeight: '700', fontSize: 13 }}>Just looking around?</AppText>
-        <AppText muted style={{ fontSize: 12, lineHeight: 19 }}>
+      <View
+        style={{
+          backgroundColor: colors.accentSoft,
+          borderRadius: 12,
+          padding: tokens.space.lg,
+          gap: 7,
+        }}
+      >
+        <AppText style={{ fontWeight: '700', fontSize: tokens.type.helper }}>
+          Just looking around?
+        </AppText>
+        <AppText muted style={{ fontSize: tokens.type.caption, lineHeight: 19 }}>
           Use the public demo account: emilys / emilyspass
         </AppText>
         <Pressable
@@ -204,9 +217,16 @@ export function LoginScreen() {
             setValue('username', 'emilys');
             setValue('password', 'emilyspass');
           }}
-          style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8 }}
+          style={{
+            minHeight: tokens.touch,
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: tokens.space.sm,
+          }}
         >
-          <AppText style={{ fontSize: 13, fontWeight: '700', color: colors.accent }}>
+          <AppText
+            style={{ fontSize: tokens.type.helper, fontWeight: '700', color: colors.accent }}
+          >
             Fill demo details
           </AppText>
           <Icon name="arrow-up-right" size={16} color={colors.accent} />
@@ -215,11 +235,13 @@ export function LoginScreen() {
       <Pressable
         accessibilityRole="link"
         onPress={() => router.push('/register')}
-        style={{ minHeight: 48, justifyContent: 'center' }}
+        style={{ minHeight: tokens.touch, justifyContent: 'center' }}
       >
-        <AppText style={{ textAlign: 'center', fontSize: 13 }}>
+        <AppText style={{ textAlign: 'center', fontSize: tokens.type.helper }}>
           New to Roam?{' '}
-          <AppText style={{ fontWeight: '700', color: colors.accent, fontSize: 13 }}>
+          <AppText
+            style={{ fontWeight: '700', color: colors.accent, fontSize: tokens.type.helper }}
+          >
             Create a profile
           </AppText>
         </AppText>
@@ -307,7 +329,7 @@ export function RegisterScreen() {
         <Pressable
           accessibilityRole="link"
           onPress={() => router.replace('/login')}
-          style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center' }}
+          style={{ minHeight: tokens.touch, alignItems: 'center', justifyContent: 'center' }}
         >
           <AppText style={{ color: colors.accent, fontWeight: '700' }}>Back to sign in</AppText>
         </Pressable>
@@ -316,10 +338,10 @@ export function RegisterScreen() {
   );
 }
 const styles = StyleSheet.create({
-  brandTag: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  brandTag: { flexDirection: 'row', gap: tokens.space.sm, alignItems: 'center' },
   whiteBrand: {
     color: '#FFFFFF',
-    fontSize: 32,
+    fontSize: tokens.type.brandLarge,
     fontWeight: '900',
     letterSpacing: -1,
     lineHeight: 40,

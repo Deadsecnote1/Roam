@@ -11,7 +11,7 @@ import {
   Screen,
   textStyles,
 } from '../../shared/components/ui';
-import { useTheme } from '../../shared/theme/theme';
+import { tokens, useTheme } from '../../shared/theme/theme';
 
 export function FavouritesScreen() {
   const { colors } = useTheme();
@@ -23,7 +23,7 @@ export function FavouritesScreen() {
       <CountryList
         countries={countries}
         header={
-          <View style={{ gap: 24, paddingVertical: 24 }}>
+          <View style={{ gap: tokens.space.xl, paddingVertical: tokens.space.xl }}>
             <Brand small />
             <View style={{ gap: 9 }}>
               <AppText style={[textStyles.eyebrow, { color: colors.accent }]}>
@@ -42,11 +42,11 @@ export function FavouritesScreen() {
                 alignItems: 'center',
                 backgroundColor: colors.greenSoft,
                 padding: 13,
-                borderRadius: 10,
+                borderRadius: tokens.radius.sm,
               }}
             >
               <Icon name="check-circle" size={16} color={colors.green} />
-              <AppText style={{ color: colors.green, fontSize: 12, flex: 1 }}>
+              <AppText style={{ color: colors.green, fontSize: tokens.type.caption, flex: 1 }}>
                 Your favourites are saved on this device for offline exploring.
               </AppText>
             </View>

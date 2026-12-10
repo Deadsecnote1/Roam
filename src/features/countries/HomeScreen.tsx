@@ -27,7 +27,7 @@ import {
   Screen,
   textStyles,
 } from '../../shared/components/ui';
-import { useTheme } from '../../shared/theme/theme';
+import { tokens, useTheme } from '../../shared/theme/theme';
 
 const PICKS = ['JPN', 'ITA', 'ISL', 'LKA', 'FRA', 'AUS'];
 export function HomeScreen() {
@@ -67,9 +67,9 @@ export function HomeScreen() {
           accessibilityRole="button"
           accessibilityLabel="Open profile"
           onPress={() => router.push('/profile')}
-          style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10 }}
+          style={{ minHeight: tokens.touch, flexDirection: 'row', alignItems: 'center', gap: 10 }}
         >
-          <AppText muted style={{ fontSize: 12 }}>
+          <AppText muted style={{ fontSize: tokens.type.caption }}>
             Hi, {user?.firstName}
           </AppText>
           <View
@@ -110,7 +110,13 @@ export function HomeScreen() {
           onChangeText={setQuery}
           autoCorrect={false}
           returnKeyType="search"
-          style={{ flex: 1, minWidth: 0, color: colors.text, fontSize: 14, minHeight: 52 }}
+          style={{
+            flex: 1,
+            minWidth: 0,
+            color: colors.text,
+            fontSize: tokens.type.input,
+            minHeight: 52,
+          }}
         />
         {query ? (
           <IconButton
@@ -124,7 +130,7 @@ export function HomeScreen() {
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 8 }}
+        contentContainerStyle={{ gap: tokens.space.sm }}
       >
         {REGIONS.map((item) => (
           <Pressable
@@ -134,10 +140,10 @@ export function HomeScreen() {
             accessibilityState={{ selected: region === item }}
             onPress={() => setRegion(item)}
             style={{
-              minHeight: 48,
+              minHeight: tokens.touch,
               paddingHorizontal: 18,
               justifyContent: 'center',
-              borderRadius: 24,
+              borderRadius: tokens.radius.lg,
               backgroundColor: region === item ? colors.text : colors.surface,
               borderWidth: 1,
               borderColor: region === item ? colors.text : colors.border,
@@ -146,7 +152,7 @@ export function HomeScreen() {
             <AppText
               style={{
                 color: region === item ? colors.surface : colors.muted,
-                fontSize: 12,
+                fontSize: tokens.type.caption,
                 fontWeight: '600',
               }}
             >
@@ -167,18 +173,23 @@ export function HomeScreen() {
             end={{ x: 1, y: 0 }}
             style={StyleSheet.absoluteFill}
           />
-          <View style={{ padding: 22, gap: 8, maxWidth: 340 }}>
+          <View style={{ padding: 22, gap: tokens.space.sm, maxWidth: 340 }}>
             <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
               <Icon name="wifi-off" size={13} color="#D5E7D7" />
               <AppText
-                style={{ color: '#D5E7D7', fontSize: 10, fontWeight: '600', letterSpacing: 1 }}
+                style={{
+                  color: '#D5E7D7',
+                  fontSize: tokens.type.fine,
+                  fontWeight: '600',
+                  letterSpacing: 1,
+                }}
               >
                 WANDER, EVEN OFFLINE
               </AppText>
             </View>
             <AppText
               style={{
-                fontSize: 23,
+                fontSize: tokens.type.banner,
                 lineHeight: 29,
                 fontWeight: '700',
                 color: '#FFFFFF',
@@ -187,7 +198,7 @@ export function HomeScreen() {
             >
               Your curiosity travels well.
             </AppText>
-            <AppText style={{ color: '#E1EADF', fontSize: 12, lineHeight: 19 }}>
+            <AppText style={{ color: '#E1EADF', fontSize: tokens.type.caption, lineHeight: 19 }}>
               Loaded countries and saved favourites stay with you. No signal needed.
             </AppText>
           </View>
@@ -206,14 +217,16 @@ export function HomeScreen() {
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'flex-start',
-          gap: 12,
+          gap: tokens.space.md,
         }}
       >
         <View style={{ gap: 3, flex: 1 }}>
-          <AppText style={{ fontSize: 21, fontWeight: '700', letterSpacing: -0.4 }}>
+          <AppText
+            style={{ fontSize: tokens.type.cardTitle, fontWeight: '700', letterSpacing: -0.4 }}
+          >
             {debounced || region !== 'All' ? 'Your discoveries' : 'Somewhere starts here'}
           </AppText>
-          <AppText muted style={{ fontSize: 11 }}>
+          <AppText muted style={{ fontSize: tokens.type.label }}>
             {countries.length} destinations
             {catalog.updatedAt
               ? ` · Updated ${new Date(catalog.updatedAt).toLocaleDateString()}`

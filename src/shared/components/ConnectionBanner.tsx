@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { useAppSelector } from '../../store/hooks';
 import { AppText, Icon } from './ui';
-import { useTheme } from '../theme/theme';
+import { tokens, useTheme } from '../theme/theme';
 
 export function ConnectionBanner() {
   const online = useAppSelector((state) => state.connectivity.online);
@@ -17,18 +17,20 @@ export function ConnectionBanner() {
         backgroundColor: colors.warningSoft,
         paddingHorizontal: 20,
         paddingVertical: 11,
-        gap: 8,
+        gap: tokens.space.sm,
       }}
     >
       {!online ? (
-        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+        <View style={{ flexDirection: 'row', gap: tokens.space.sm, alignItems: 'center' }}>
           <Icon name="wifi-off" size={16} color={colors.warning} />
-          <AppText style={{ fontSize: 12, color: colors.warning, flex: 1 }}>
+          <AppText style={{ fontSize: tokens.type.caption, color: colors.warning, flex: 1 }}>
             You’re offline. Your saved places are still here.
           </AppText>
         </View>
       ) : null}
-      {error ? <AppText style={{ color: colors.warning, fontSize: 12 }}>{error}</AppText> : null}
+      {error ? (
+        <AppText style={{ color: colors.warning, fontSize: tokens.type.caption }}>{error}</AppText>
+      ) : null}
     </View>
   );
 }

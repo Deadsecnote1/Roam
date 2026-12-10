@@ -11,7 +11,7 @@ import { connectivityChanged } from '../shared/connectivity/connectivitySlice';
 import { countriesApi, useGetCountriesQuery } from '../features/countries/countriesApi';
 import { revalidateSession } from '../features/auth/authSlice';
 import { AppText, Brand } from '../shared/components/ui';
-import { useTheme } from '../shared/theme/theme';
+import { tokens, useTheme } from '../shared/theme/theme';
 
 function Runtime() {
   const dispatch = useAppDispatch();
@@ -64,7 +64,7 @@ function Boot({ children }: { children: ReactNode }) {
           backgroundColor: colors.background,
           justifyContent: 'center',
           alignItems: 'center',
-          gap: 24,
+          gap: tokens.space.xl,
         }}
       >
         <Brand />
