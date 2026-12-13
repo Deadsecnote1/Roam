@@ -65,3 +65,7 @@ A follow-up screenshot showed that the terminal launcher omitted the Qt X11 sett
 At the student’s request, Codex captured the real Android app flow and an isolated window of the installed VS Code, edited the captures into a silent 2:55 video, and prepared a timestamped voiceover script and optional subtitles. The app footage includes demo sign-in, saving France, a full process stop/reopen with emulator networking disabled, offline details, and a separate Profile/theme shot. Waits and transitions were edited for timing; the app screens, code and terminal check results are real captures. A timing mismatch caught during review was corrected before delivery.
 
 The recording and narration draft are AI-assisted. The student must add their own voice, review and understand the explanations, and export the final narrated video within three minutes. No student narration or completed narrated submission is claimed. The narration cues are preserved in `docs/VIDEO_VOICEOVER.txt`.
+
+## Narration synchronization follow-up
+
+The student supplied their own recorded narration. At their request, Codex used local speech transcription and pause detection to align the original Android and VS Code captures with that recording. The revised video shows only the app and the VS Code window, with no added titles, captions, decorative graphics or music. Four seconds of detected silent pauses were removed to produce a 2:58.5 video; the voice remains at its original speed, and the original input file was preserved. No replacement speech was synthesized.
