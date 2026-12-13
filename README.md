@@ -170,7 +170,7 @@ These captures are from the installed standalone Android app on the Pixel 7 emul
 
 | Offline after restart                                                         | Refreshed after reconnect                                                        |
 | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| ![Offline favourites restored](docs/screenshots/android-offline-reopened.png) | ![Refreshed catalogue timestamp](docs/screenshots/android-profile-refreshed.png) |
+| ![Offline favourites restored](docs/screenshots/android-final-offline-reopened.png) | ![Refreshed catalogue timestamp](docs/screenshots/android-profile-refreshed.png) |
 
 See [native test results](docs/VERIFICATION.md) for process-restart evidence and the remaining manual submission checks. The [native dark-mode capture](docs/screenshots/android-dark-mode.png) was taken after an offline process restart. Additional audit captures show [first-run offline](docs/screenshots/android-first-run-offline.png), [invalid registration](docs/screenshots/android-validation-register.png), [account isolation](docs/screenshots/android-account-isolation.png), [no search matches](docs/screenshots/android-empty-state.png), and [a small display with larger text](docs/screenshots/android-small-large-text.png).
 

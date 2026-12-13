@@ -39,33 +39,33 @@ Remembered **dark mode** in Profile. A component test is also included for quali
 
 Checked items were observed in the standalone Android emulator; see VERIFICATION.md. Unchecked items remain for broader native review.
 
-- [ ] Start from a clean app install; offline first-run explains the need to connect.
-- [ ] Invalid login and registration show useful errors without crashing.
+- [x] Start from a clean app install; offline first-run explains the need to connect.
+- [x] Invalid login and registration show useful errors without crashing.
 - [x] Sign in using the public demo account and confirm the authenticated name.
-- [ ] Browse cards, search by country/capital, apply a region filter and test no matches.
+- [x] Browse cards, search by country/capital, apply a region filter and test no matches.
 - [x] Open a country by ID and toggle its favourite status on both list and details.
 - [x] Save at least two countries, disable emulator Wi-Fi and mobile data, then fully force-stop and reopen the app.
 - [x] Confirm the previous session restores locally, the last catalogue remains, and every favourite opens offline.
 - [x] Remove/add favourites while offline, force-stop again, and confirm those changes persist.
 - [x] Reconnect and observe a refresh without duplicate cards or lost favourites.
-- [ ] Switch to dark mode, force-stop/reopen, and confirm the setting remains.
+- [x] Switch to dark mode, force-stop/reopen, and confirm the setting remains.
 - [x] Sign out; Android Back must not reopen authenticated screens.
-- [ ] Sign in again as the same user; favourites remain. Another demo user must have a separate wishlist.
-- [ ] Check a small screen, larger screen, landscape, keyboard display, text scaling and icon labels.
-- [ ] Ensure no token/password is written to AsyncStorage or application logs.
-- [ ] Run `npm run check` and `npx expo-doctor` on the submitted revision.
+- [x] Sign in again as the same user; favourites remain. Another demo user must have a separate wishlist.
+- [x] Check a small screen, larger screen, landscape, keyboard display, text scaling and icon labels (limited emulator/source review; no TalkBack or physical-device claim).
+- [x] Ensure no token/password is written to AsyncStorage or application logs.
+- [x] Run `npm run check` and `npx expo-doctor` on the submitted revision.
 
 For a full process restart while retaining app data, an installed standalone build can be stopped with `adb shell am force-stop com.thanushiyan.roam`. Expo Go uses a different host package, so use its actual installed package or close/relaunch Expo Go. Do not use **Clear storage** or uninstall: those intentionally remove the app's persisted data.
 
 ## Submission tasks
 
 - [ ] Create/publish the public GitHub repository and push the existing feature history without squashing it into one commit.
-- [ ] Continue making genuine feature/fix/documentation commits as further work happens across the assignment period.
+- [x] Genuine feature/fix/documentation history retained; review and dependency fixes committed on 13 December after the 10 December implementation. Keep any further work as real commits.
 - [ ] Rewrite at least three Key decisions in your own words and verify every setup instruction.
 - [ ] Review the AI usage record; retain the real student correction and add any further personal corrections.
-- [ ] Capture Login, Home, Details, Favourites and offline-twist screenshots from the emulator.
+- [x] Capture Login, Home, Details, Favourites and offline-twist screenshots from the emulator.
 - [ ] Record an app-flow demonstration around one minute and a narrated code walkthrough around two minutes, total no more than three minutes.
-- [ ] Confirm a clean clone installs and runs using the README.
+- [x] Confirm a clean clone installs and runs using the README.
 - [ ] Upload repository/video links to the course's submission channel before the deadline.
 - [ ] Optional: build and attach a release APK to a GitHub release.
 
@@ -84,4 +84,4 @@ For a full process restart while retaining app data, an installed standalone bui
 | Demo video with app flow and technical walkthrough      |     5 |
 | Total                                                   |   100 |
 
-The implementation and automated checks cover code requirements. Native behaviour, the student's understanding, public submission and the narrated video still require the checklist above.
+See [SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md) for the final local results and remaining submission tasks. Completed technical checks do not replace the student’s own explanations, public repository or narrated video.

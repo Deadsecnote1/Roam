@@ -1,6 +1,6 @@
 # Verification record
 
-Development date: **10 December 2026**. These results distinguish automated checks, browser observations, and actual standalone Android emulator tests.
+Initial development and baseline verification: **10 December 2026**. Submission review resumed **13 December 2026**. These results distinguish automated checks, browser observations, and actual standalone Android emulator tests.
 
 ## Automated code checks
 
@@ -8,7 +8,7 @@ Development date: **10 December 2026**. These results distinguish automated chec
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `npm run typecheck`                                            | Passed, including after Expo generated the typed route declarations             |
 | `npm run lint`                                                 | Passed with no errors                                                           |
-| `npm test`                                                     | 6 suites passed; 16 tests passed                                                |
+| `npm test`                                                     | 7 suites passed; 21 tests passed (final source `be55753`)                                                |
 | `npx expo-doctor`                                              | All 20 checks passed                                                            |
 | `npx expo export --platform web`                               | Browser bundle exported successfully                                            |
 | `npx expo export --platform android --output-dir dist-android` | Native Android JavaScript/Hermes bundle and assets exported successfully        |
@@ -20,9 +20,10 @@ An exported JavaScript bundle alone is not a native acceptance test. SecureStore
 
 - `validation.test.ts`: required login inputs, username trimming, registration email/password/username rules, password confirmation.
 - `countries.test.ts`: missing optional API fields, invalid/empty catalogue rejection, duplicate removal, local search combined with region.
-- `favourites.test.ts`: complete favourite snapshots, toggling, and user isolation.
+- `favourites.test.ts`: complete favourite snapshots, toggling, user isolation, and refreshing saved facts without changing membership.
 - `offline.test.ts`: a fresh store restores disk data and the secure user; tokens are excluded from the ordinary snapshot; offline details resolve without fetch; failed refreshes retain the previous list; corrupt storage and write failures are reported.
-- `session.test.ts`: secure token restoration, logout clearance and incomplete-write cleanup.
+- `session.test.ts`: secure token restoration, logout clearance, incomplete-write cleanup and rejecting invalid tokens before overwriting a valid session.
+- `auth.test.ts`: reject incomplete server sessions and retain a locally restored session during temporary network revalidation failure.
 - `components.test.tsx`: accessible password visibility control and visible validation feedback using React Native Testing Library.
 
 ## Live services
@@ -83,8 +84,22 @@ The final app was left open on Favourites, with emulator internet disabled. The 
 - Native stack status-bar icon colours follow the app's theme.
 - The first cold build put pressure on host memory and the system killed a browser process. Subsequent builds were performed with the emulator stopped; the wrapper now limits build parallelism, uses in-process Kotlin compilation and avoids leaving the Gradle daemon running. No other user applications were deliberately closed.
 
-## Remaining broader submission checks
+## Submission audit additions
 
-Native dark-mode restart verification, another-account wishlist isolation, landscape/text-scaling/accessibility checks and a clean-clone verification should still be completed before submission. Unit coverage already includes theme restoration and per-user favourite isolation; those are separate from manual native observations.
+The clean audit emulator verified first-run offline guidance, invalid login/registration feedback, remembered dark mode after an offline force-stop/reopen, native two-account wishlist isolation, capital search plus region filtering, no-match recovery, and a small display with 1.3 text scaling. The dark-mode process changed from 2030 to 3284. The theme switch measured 126 × 126 px at 420 dpi (48 × 48 dp). Screenshots are genuine device captures.
 
-Public repository publication and the student's narrated video have not been performed automatically.
+A separate fresh local checkout installed pinned dependencies with `npm ci`, passed the final 21 tests/typecheck/lint, and exported Android, iOS and web at source `be55753`. Expo Doctor passed 20/20. Exporting iOS is not an iOS device test.
+
+See [SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md) and [SUBMISSION_TEST_RESULTS.json](SUBMISSION_TEST_RESULTS.json) for the final build/restart evidence and remaining scope. Public publication, the student’s own explanations and narrated video remain separate submission tasks.
+
+### Final dependency alignment
+
+On 13 December, a fresh Expo Doctor run detected newer recommended Expo/Router versions (19/20). Both packages were aligned using `expo install`, then all 21 tests, typecheck/lint and Expo Doctor (20/20) passed again. The updated lockfile also installed successfully in the fresh checkout. Earlier successful checks describe their earlier tested dependency versions; they were not reused as evidence for this update.
+
+Native layout review included a 360 × 800 dp screen at 1.3 font scale, an 800 × 1280 dp display with two columns, and landscape scrolling to country cards. Automated native inspection uses accessible labels, but no TalkBack session or physical-device test is claimed.
+
+`npm audit` reported 22 moderate transitive dependency findings (glob/minimatch), zero high and zero critical. Its suggested automatic fixes included breaking changes and an incompatible Expo downgrade; these were not applied to the validated SDK. This remains a dependency-maintenance limitation.
+
+### Updated standalone APK final check
+
+Source `be55753` built successfully in 2m 16s and was installed over the original app without clearing data. With Android reporting no active default network, a full force-stop/reopen changed process 6145 → 6279 and restored Emily, all 250 countries, and France/Japan. No AndroidRuntime or ReactNativeJS errors were present in the new process. The original emulator was left open offline. The final APK SHA-256 is recorded in `SUBMISSION_TEST_RESULTS.json`.

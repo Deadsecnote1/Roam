@@ -1,0 +1,87 @@
+{
+  "clean_first_launch_offline": true,
+  "login_validation": true,
+  "registration_validation": true,
+  "dark_mode_restart": {
+    "pid_before": "2030",
+    "switch_bounds_before": "[841,1617][967,1743]",
+    "minimum_touch_dp": 48,
+    "pid_after": "3284",
+    "checked_after_restart": true
+  },
+  "native_account_isolation": "Michael started empty, saved Japan; Emily re-login restored France without Japan",
+  "native_search_filter_empty": "Rome + Europe finds Italy; unmatched query shows empty state; clearing restores cards",
+  "audit_date": "2026-12-13",
+  "clean_audit_native_source": "902adad",
+  "pre_dependency_update_restart": {
+    "source_revision": "5795974",
+    "pid_before": "5388",
+    "pid_after": "5582",
+    "country_count": 250,
+    "favourites": [
+      "France",
+      "Japan"
+    ],
+    "offline": true
+  },
+  "final_source": "be55753",
+  "automated": {
+    "test_suites": 7,
+    "tests": 21,
+    "typecheck": "pass",
+    "lint": "pass",
+    "expo_doctor": "20/20",
+    "fresh_clone_npm_ci": "pass",
+    "exports": [
+      "Android",
+      "iOS",
+      "web"
+    ]
+  },
+  "layouts": {
+    "small_dp": [
+      360,
+      800
+    ],
+    "font_scale": 1.3,
+    "large_dp": [
+      800,
+      1280
+    ],
+    "landscape_cards_reachable": true,
+    "physical_device_test": false,
+    "ios_device_test": false,
+    "talkback_test": false
+  },
+  "submission_pending": [
+    "student-owned Key decisions",
+    "student review of AI_USAGE",
+    "public GitHub repository",
+    "narrated video <=3 minutes",
+    "portal submission"
+  ],
+  "clean_audit_native_date": "2026-12-10",
+  "layout_sources": {
+    "small": "902adad",
+    "large_and_landscape": "5795974"
+  },
+  "final_restart": {
+    "source_revision": "be55753",
+    "pid_before": "6145",
+    "pid_after": "6279",
+    "country_count": 250,
+    "favourites": [
+      "France",
+      "Japan"
+    ],
+    "offline": true,
+    "no_active_network": true
+  },
+  "apk": {
+    "sha256": "c6d880de8ede9577a52c0bb7a678dd77eaf24707bc9dc87af9c733a50467100d",
+    "architecture": "x86_64",
+    "variant": "release (local debug signing key)",
+    "build_duration": "2m 16s"
+  },
+  "final_runtime_errors": ""
+}
