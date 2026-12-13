@@ -43,3 +43,15 @@ At the student's request, Codex installed local Android tools and Java, created 
 Native screenshots exposed system-bar overlap and duplicate safe-area padding that the browser preview had not revealed. Codex corrected the screen insets and status-bar styles, rebuilt the APK, and repeated the native checks. These are AI-made implementation corrections. The student should review and explain them in the walkthrough.
 
 The first cold build caused memory pressure while the emulator was open. Subsequent builds ran with the emulator stopped, and conservative build settings were added. This limitation is documented in the Android testing guide.
+
+## Submission review follow-up
+
+Codex performed a fresh local clone installation, TypeScript/lint checks, 21 tests across seven suites, Expo Doctor (20/20), and Android/iOS/web exports. This is a local clone verification, not proof of a public GitHub repository.
+
+The review found and corrected three implementation issues: inconsistent use of shared type/spacing tokens and the theme switch’s touch area; accepting empty token strings in a server response; and saved favourite facts becoming stale after a successful catalogue/detail refresh. Tests now verify invalid sessions are rejected before secure storage, temporary revalidation failures retain the local session, and refreshed facts preserve favourite membership and account isolation. These were AI-made fixes and have separate real Git commits.
+
+Native audit checks used a separate clean emulator so the original emulator’s saved countries were preserved. Observations included first-run offline guidance, invalid login/registration feedback, dark mode surviving a full offline process restart, two demo accounts keeping separate favourites, capital search with region filtering, empty-search recovery, and a small-screen capture with enlarged text. Detailed evidence and limits are recorded in the submission audit.
+
+When asked for personal Key decisions, the student said they did not yet understand the choices and asked for an explanation. Codex supplied teaching notes in `docs/UNDERSTANDING_ROAM.md`. These notes and the current README explanations remain AI-assisted implementation descriptions; they are not falsely claimed to be the student’s own reasoning. The student must review and explain the choices before submission.
+
+A fresh review on 13 December found that Expo’s recommended Expo/Router versions had changed. Codex aligned them with `expo install`, repeated checks and rebuilt the standalone app. The updated versions, evidence and remaining transitive dependency audit findings are documented in `docs/VERIFICATION.md`.

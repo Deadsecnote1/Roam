@@ -6,37 +6,54 @@ Index **234203** → last digit **3: Travel & Countries**; second-last digit **0
 
 Roam uses a simpler KAYAK-inspired search-and-discovery layout: orange accents, destination cards, country facts, and a personal travel wishlist. The app's branding and implementation are original; it does not use KAYAK's data or booking services.
 
-## Run on Linux with an Android emulator
+## Setup from a fresh checkout
 
-This computer now has the Android SDK, Java 17 and a Pixel 7 virtual device named **Roam_API_35** (Android 15, API 35). Roam's standalone x86_64 test APK is installed in it. No API keys or custom backend are required.
+Requirements: **Node.js 22 LTS**, npm, and a cloned copy of this repository. The committed `package-lock.json` pins the tested dependencies.
 
-Start the emulator if it is not already open:
-
-```bash
-cd /home/thanushiyan/Desktop/Roam
-npm run android:emulator
-```
-
-In another terminal, open the installed app:
+Open a terminal in the repository root:
 
 ```bash
-cd /home/thanushiyan/Desktop/Roam
-npm run android:launch
-```
-
-You can also open **Roam** from the emulator's app launcher. The installed standalone app contains its own JavaScript and assets, so it can reopen without Metro, Expo Go or internet. Initial sign-in and country download need internet once.
-
-For active development, `npm run android` builds a debug app and starts Metro. To rebuild a standalone app after changes, use `npm run android:offline -- --device emulator-5554`. The first cold build is memory intensive; close the emulator during the initial native compilation and follow the memory-safe procedure in [the Android testing guide](docs/ANDROID_TESTING.md). Subsequent builds reuse the native cache.
-
-On another computer or after a fresh clone, run `npm ci` and install a supported JDK, Android SDK/build tools, emulator and system image using Android Studio or Google's command-line tools. The project uses **Expo SDK 58**, React Native, and Expo Router. The environment wrapper detects the local SDK/JDK without changing shell profiles. See [the Android testing guide](docs/ANDROID_TESTING.md) for exact locations and commands.
-
-For a browser preview:
-
-```bash
+npm ci
 npm run web
 ```
 
-**The assignment target is the native app.** On Android/iOS, tokens persist in SecureStore. The browser preview deliberately keeps tokens only in memory; refreshing the browser requires signing in again. Its country data, favourites, and theme still persist. Use the installed standalone Android app for the strict offline restart test.
+The browser preview needs no Android tools or API keys. Its tokens stay in memory, so browser refresh requires sign-in again; country data, favourites and theme still persist. Use the standalone Android app to assess the full offline restart requirement.
+
+For Android, install **JDK 17**, the Android SDK command-line tools (or Android Studio), platform-tools, an emulator/system image and the matching build packages. This project was built with platform **37.0**, build-tools **37.0.0**, NDK **27.1.12297006**, and CMake **3.22.1**, and tested on **Android 15/API 35, x86_64**. A complete local setup is documented in [ANDROID_TESTING.md](docs/ANDROID_TESTING.md).
+
+Start a compatible emulator, then choose a development flow:
+
+```bash
+npm run android:go  # Expo Go with Metro; requires a matching Expo SDK 58 runtime
+npm run android     # Local native debug build with Metro
+```
+
+For the strict offline restart test, build a standalone app with its JavaScript and assets embedded:
+
+```bash
+npm run android:offline -- --device emulator-5554
+```
+
+Use the device ID from `bash scripts/android-env.sh adb devices` if it differs. The first native build is memory intensive; the Android guide includes a build-first procedure with the emulator closed. Later builds reuse the native cache. The wrapper detects `ANDROID_HOME`/`ANDROID_SDK_ROOT` and `JAVA_HOME`, with documented defaults, without modifying shell profiles.
+
+The app uses **Expo SDK 58**, React Native and Expo Router. No private backend or API keys are needed. To regenerate native files in a fresh checkout, Expo's native build command runs prebuild automatically; the generated `android/` and `ios/` directories are intentionally excluded from Git.
+
+## Launch the installed app on the original Linux workstation
+
+A Pixel 7-profile emulator named **Roam_API_35** and the standalone x86_64 Roam APK are already installed on the development workstation. These convenience commands assume that local setup; fresh checkouts should follow the setup above.
+
+```bash
+cd /home/thanushiyan/Desktop/Roam
+npm run android:emulator  # If this emulator is not already running
+```
+
+In another terminal opened at the repository root:
+
+```bash
+npm run android:launch
+```
+
+You can also open **Roam** from the emulator's app launcher. The installed standalone app opens without Metro or Expo Go. Initial sign-in and country download require internet once; a previously signed-in session, downloaded countries and favourites then remain available offline.
 
 ## Demo sign-in and registration
 
@@ -113,7 +130,7 @@ Authentication uses **[DummyJSON](https://dummyjson.com/docs/auth)** as required
 
 ## Key decisions
 
-These explanations describe the implementation. The student must review them and express the reasoning in their own words before submission.
+These explanations describe the implementation. The student must review them and express the reasoning in their own words before submission. Start with [Understanding Roam](docs/UNDERSTANDING_ROAM.md), which explains each choice using the app’s actual data flow.
 
 1. **Expo and Expo Router:** Expo simplifies setup on Linux. Router provides protected route groups, bottom tabs, and generated typed routes while keeping screen logic inside feature folders. It also follows the starter's project guidance.
 2. **Redux Toolkit with RTK Query and auth thunks:** RTK Query manages country request status, caching, and refetches. Redux slices own durable app data. Auth thunks coordinate validation, requests, and secure storage before changing the signed-in UI. There is no second competing state library.
@@ -131,11 +148,13 @@ npx expo-doctor          # Expo dependency/configuration checks
 npx expo export --platform android --output-dir dist-android
 ```
 
+The final source checks pass **7 suites / 21 tests**, TypeScript and ESLint. A fresh local clone installed with `npm ci`, passed these checks, and exported Android, iOS and web bundles. Expo Doctor passed all 20 checks. See [submission audit](docs/SUBMISSION_AUDIT.md) for scope and remaining tasks.
+
 The automated tests cover validation, API normalization, local filtering, user-scoped favourites, complete storage restoration, offline detail resolution without fetch, failed refresh preservation, corrupt/unwritable storage, secure session writes/clearance, and an accessible password-visibility interaction.
 
 Jest maps Immer and React Redux to their CommonJS builds because the native export condition otherwise selects their ESM bundles under Node 22. Production bundling uses their normal Metro/native entry points.
 
-See [verification notes](docs/VERIFICATION.md) for the exact checks run and native checks still required. See [the assignment checklist](docs/ASSIGNMENT_CHECKLIST.md) and [the video outline](docs/DEMO_SCRIPT.md) before submission.
+See [verification notes](docs/VERIFICATION.md) for exact results, tested scope and dependency audit limitations. See [the assignment checklist](docs/ASSIGNMENT_CHECKLIST.md) and [the video outline](docs/DEMO_SCRIPT.md) before submission.
 
 ## Screenshots
 
@@ -153,13 +172,13 @@ These captures are from the installed standalone Android app on the Pixel 7 emul
 | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | ![Offline favourites restored](docs/screenshots/android-offline-reopened.png) | ![Refreshed catalogue timestamp](docs/screenshots/android-profile-refreshed.png) |
 
-See [native test results](docs/VERIFICATION.md) for process-restart evidence and the remaining manual submission checks. The [browser dark-mode preview](docs/screenshots/dark-mode.png) illustrates the bonus theme feature.
+See [native test results](docs/VERIFICATION.md) for process-restart evidence and the remaining manual submission checks. The [native dark-mode capture](docs/screenshots/android-dark-mode.png) was taken after an offline process restart. Additional audit captures show [first-run offline](docs/screenshots/android-first-run-offline.png), [invalid registration](docs/screenshots/android-validation-register.png), [account isolation](docs/screenshots/android-account-isolation.png), [no search matches](docs/screenshots/android-empty-state.png), and [a small display with larger text](docs/screenshots/android-small-large-text.png).
 
 ## Git history and submission
 
 The repository includes separate setup, auth, country-data, offline-persistence, UI, fixes, and documentation commits. The first implementation was created in one working session; the timestamps are real. Additional review, emulator verification, and improvements should be committed as they happen across the remaining assignment period. Do not fabricate dates or rewrite history to suggest work happened earlier.
 
-Before submitting, publish the repository publicly, verify a clean clone can run, personalise the Key decisions section, finish the native test checklist, review `AI_USAGE.md`, and record the narrated video (at most 3 minutes). Upload the repository and video links through the course's submission channel. A release APK is optional.
+Before submitting, publish the repository publicly, personalise the Key decisions section, review the completed and remaining checks in the submission audit, review `AI_USAGE.md`, and record the narrated video (at most 3 minutes). Upload the repository and video links through the course's submission channel. A release APK is optional.
 
 To build an optional Android APK with Expo's build service after configuring your own Expo account/project:
 
