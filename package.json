@@ -53,7 +53,8 @@
     "android:offline": "bash scripts/android-env.sh expo run:android --variant release --no-bundler",
     "android:emulator": "bash scripts/android-env.sh emulator -avd Roam_API_35 -memory 2048 -cores 4 -gpu auto",
     "android:go": "bash scripts/android-env.sh expo start --android",
-    "android:launch": "bash scripts/android-env.sh adb shell am start -n com.thanushiyan.roam/.MainActivity"
+    "android:launch": "bash scripts/android-env.sh adb shell am start -n com.thanushiyan.roam/.MainActivity",
+    "android:emulator:nvidia": "bash scripts/android-env.sh env __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only emulator -avd Roam_API_35 -memory 2048 -cores 4 -gpu host -feature -Vulkan -no-snapshot-load -no-snapshot-save"
   },
   "private": true
 }

@@ -98,3 +98,21 @@ Use `bash scripts/android-env.sh adb shell pidof com.thanushiyan.roam` before an
 Install Android Studio or the official Android command-line tools, an Android SDK platform, build tools, emulator, and a compatible x86_64 system image. Create an AVD named `Roam_API_35` or adjust the emulator script to match your AVD. Install a supported JDK. See the official [Expo emulator setup](https://docs.expo.dev/workflow/android-studio-emulator/) and [Android SDK tools](https://developer.android.com/studio#command-line-tools-only).
 
 Native screenshots and observed test results are recorded in `VERIFICATION.md` once the standalone build has been exercised.
+
+## NVIDIA laptop graphics workaround (13 December review)
+
+On the original Ubuntu hybrid-graphics laptop, the NVIDIA RTX 3050 and driver 595.112.07 communicate correctly, and installed/loaded driver versions match. KVM is available. The emulator’s automatic renderer selected software (SwiftShader/llvmpipe), warned about GPU compatibility and later logged invalid graphics-buffer errors. This was not evidence that the NVIDIA module was missing. Kernel boot logs contain platform firmware/power telemetry warnings, so this focused test is not a complete hardware health certification.
+
+With the existing emulator closed, use the tested NVIDIA-specific launch option:
+
+```bash
+npm run android:emulator:nvidia
+```
+
+In another terminal, run `npm run android:launch`. Do not launch two instances of `Roam_API_35` at once. The already-running test instance uses this configuration.
+
+This command uses NVIDIA PRIME render offload, explicitly selects the host GPU, disables the emulator’s Vulkan feature, and cold-boots without loading or saving a Quick Boot snapshot. It preserves the virtual device’s app data, session and favourites. Each boot may take longer than a working Quick Boot snapshot. The ordinary `android:emulator` command remains available for other graphics setups.
+
+Observed: emulator log identified the NVIDIA OpenGL renderer, `nvidia-smi` listed its process using 289 MiB of GPU memory, and Android completed the cold boot in 12.724 seconds. Roam was at Login during this check; password controls and registration/back navigation were tested without signing in. No app data was cleared. The earlier saved-country checks remain documented separately. This is a functional check, not a before/after performance benchmark. No driver installation, global GPU mode change or reboot was needed.
+
+References: [NVIDIA PRIME render offload](https://download.nvidia.com/XFree86/Linux-x86_64/595.112.07/README/primerenderoffload.html), [Android emulator graphics troubleshooting](https://developer.android.com/studio/run/emulator-troubleshooting).

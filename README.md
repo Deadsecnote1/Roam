@@ -47,6 +47,8 @@ cd /home/thanushiyan/Desktop/Roam
 npm run android:emulator  # If this emulator is not already running
 ```
 
+On the original NVIDIA hybrid-graphics laptop, use `npm run android:emulator:nvidia` instead if automatic graphics rendering is unresponsive. Close the existing emulator first. See the [graphics workaround](docs/ANDROID_TESTING.md#nvidia-laptop-graphics-workaround-13-december-review).
+
 In another terminal opened at the repository root:
 
 ```bash
