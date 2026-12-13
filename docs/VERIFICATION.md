@@ -103,3 +103,7 @@ Native layout review included a 360 × 800 dp screen at 1.3 font scale, an 800 �
 ### Updated standalone APK final check
 
 Source `be55753` built successfully in 2m 16s and was installed over the original app without clearing data. With Android reporting no active default network, a full force-stop/reopen changed process 6145 → 6279 and restored Emily, all 250 countries, and France/Japan. No AndroidRuntime or ReactNativeJS errors were present in the new process. The original emulator was left open offline. The final APK SHA-256 is recorded in `SUBMISSION_TEST_RESULTS.json`.
+
+### Final documentation and narrated video preparation
+
+On 14 December, the student approved five AI-assisted Key decisions explanations for the README. AI_USAGE records that review without claiming independent authorship. The final narrated video includes the student’s supplied voice and is 178.5 seconds, H.264 1920 × 1080 video with AAC audio; it decoded successfully. The existing Git history was pushed to `https://github.com/Deadsecnote1/Roam`. Video upload and portal submission remain unverified. These documentation updates do not change the previously tested app implementation.

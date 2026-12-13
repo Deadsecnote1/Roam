@@ -132,14 +132,25 @@ Authentication uses **[DummyJSON](https://dummyjson.com/docs/auth)** as required
 
 ## Key decisions
 
-These explanations describe the implementation. The student must review them and express the reasoning in their own words before submission. Start with [Understanding Roam](docs/UNDERSTANDING_ROAM.md), which explains each choice using the app’s actual data flow.
+### 1. Expo and Expo Router
 
-1. **Expo and Expo Router:** Expo simplifies setup on Linux. Router provides protected route groups, bottom tabs, and generated typed routes while keeping screen logic inside feature folders. It also follows the starter's project guidance.
-2. **Redux Toolkit with RTK Query and auth thunks:** RTK Query manages country request status, caching, and refetches. Redux slices own durable app data. Auth thunks coordinate validation, requests, and secure storage before changing the signed-in UI. There is no second competing state library.
-3. **Explicit disk snapshots:** An API cache is temporary. Persisting a small domain model separately makes offline startup deterministic and keeps the saved list intact when a refresh fails. It also avoids accidentally persisting auth responses.
-4. **Secure sessions and user-scoped favourites:** Access/refresh tokens use native SecureStore, while public country data and non-secret preferences use AsyncStorage. Favourites are grouped by user ID so one account does not see another account's wishlist.
-5. **Country codes as navigation IDs:** Codes are stable, compact identifiers. The details screen owns its data loading and can resolve the same ID from the network or local snapshot.
-6. **A restrained travel interface:** Search, region filters, country cards, and a wishlist serve country discovery and can all work without connectivity. Bundled photography provides the visual travel feel while keeping the offline experience usable.
+I chose Expo because I started without an existing React Native project and wanted a simpler development setup on Linux. Expo helped me build and test Roam on an Android emulator. Expo Router manages the login screens, bottom tabs and country details routes. Protected routes keep the main app accessible only when a user is signed in.
+
+### 2. Redux Toolkit and RTK Query
+
+Roam needs shared state because saving a country in Explore or Details must also update Favourites. Redux Toolkit keeps these screens consistent. RTK Query handles country API requests, loading states, errors and refreshing data, so I do not need to implement the same request logic separately in each screen.
+
+### 3. Saving offline data separately from the API cache
+
+The API cache alone does not guarantee that downloaded data survives closing the app. Roam therefore saves the country catalogue, complete favourite records and theme preference to AsyncStorage. At startup, it restores this information before showing the screens. This allows users to browse downloaded countries and open saved details without internet.
+
+### 4. Different storage for credentials and country data
+
+Login tokens are credentials, so Roam stores them using SecureStore. Public country information and preferences use AsyncStorage instead. Passwords are not saved. Favourites are grouped by user ID so different accounts have separate wishlists on the same device.
+
+### 5. Passing a country code to Details
+
+Navigation passes only a country code, such as `FRA`, instead of the complete country object. The Details screen uses that code to load its own information. When offline, it resolves the same code from saved data, keeping navigation independent of where the data comes from.
 
 ## Checks
 
@@ -180,7 +191,7 @@ See [native test results](docs/VERIFICATION.md) for process-restart evidence and
 
 The repository includes separate setup, auth, country-data, offline-persistence, UI, fixes, and documentation commits. The first implementation was created in one working session; the timestamps are real. Additional review, emulator verification, and improvements should be committed as they happen across the remaining assignment period. Do not fabricate dates or rewrite history to suggest work happened earlier.
 
-Before submitting, publish the repository publicly, personalise the Key decisions section, review the completed and remaining checks in the submission audit, review `AI_USAGE.md`, and record the narrated video (at most 3 minutes). Upload the repository and video links through the course's submission channel. A release APK is optional.
+The repository is available at [Deadsecnote1/Roam](https://github.com/Deadsecnote1/Roam). The student reviewed and approved the five explanations above; their AI-assisted drafting is disclosed in `AI_USAGE.md`. The narrated demonstration has been prepared at **2:58.5**. Upload the video to a shareable location, verify its viewing permissions, and submit the repository and video links through the course portal. Portal submission has not been verified. A release APK is optional.
 
 To build an optional Android APK with Expo's build service after configuring your own Expo account/project:
 
@@ -188,7 +199,7 @@ To build an optional Android APK with Expo's build service after configuring you
 npx eas-cli@latest build --platform android --profile preview
 ```
 
-This requires your sign-in and build-service access; no remote build or publication has been performed automatically.
+This requires your sign-in and build-service access; no cloud APK build or release upload has been performed automatically.
 
 ## Credits
 

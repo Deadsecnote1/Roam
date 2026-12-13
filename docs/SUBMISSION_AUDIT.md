@@ -15,13 +15,18 @@ Review completed locally on 13 December 2026. The brief's deadline is 13 Decembe
 - Source storage review and tests confirm ordinary snapshots exclude tokens/passwords; native credentials use SecureStore. No application logging calls were found in source. This is a focused review, not a penetration test.
 - Git integrity passes. Source and documentation are split into genuine feature/fix/test commits. Early implementation checkpoints were made late in one session; history was not backdated. Keep future work as real commits and do not squash everything for submission.
 
-## Still required from the student
+## Final preparation update — 14 December 2026
 
-1. Read `docs/UNDERSTANDING_ROAM.md`, inspect the code and explain at least three Key decisions in your own words. Current README explanations are explicitly marked AI-assisted implementation notes. They have not been misrepresented as personal reasoning.
-2. Review `AI_USAGE.md`. It records the student's real correction about missing feature checkpoints, why it mattered, AI-made changes, and the need for personal understanding.
-3. Publish the repository publicly and push the existing history. No Git remote is configured locally. Confirm someone signed out of GitHub can access the repository and screenshots. No repository URL has been invented.
-4. Record your own narrated video, no more than three minutes, showing app flow including the offline restart and a code walkthrough. `docs/DEMO_SCRIPT.md` provides the timed outline. No video has been recorded on your behalf.
-5. Submit the public repository and video links through the course portal before the deadline. The optional emulator APK does not replace either required link.
+- The student reviewed and approved five suggested Key decisions explanations. Their AI-assisted drafting and the approval are disclosed in `AI_USAGE.md`; no independent authorship is claimed.
+- The existing feature history was pushed to [Deadsecnote1/Roam](https://github.com/Deadsecnote1/Roam). The local and remote commit matched when checked after the student's push.
+- The student supplied their voice recording. The final video was aligned to that narration and verified at **2:58.5**, with plain Android and VS Code footage and an AAC audio track. Four seconds of detected pauses were removed; the original audio was preserved.
+- The local video is prepared. Its upload and share permissions, the final portal submission, and portal acceptance remain unverified. The stated deadline has passed; the portal or lecturer determines acceptance.
+
+## Remaining submission actions
+
+1. Upload the final narrated video to a shareable location and test the link while signed out.
+2. Submit the repository and video links through the course portal and retain the submission receipt.
+3. Optionally attach a release APK to a GitHub release; this is not a required replacement for either link.
 
 ## Changes made during this review
 

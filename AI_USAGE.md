@@ -69,3 +69,7 @@ The recording and narration draft are AI-assisted. The student must add their ow
 ## Narration synchronization follow-up
 
 The student supplied their own recorded narration. At their request, Codex used local speech transcription and pause detection to align the original Android and VS Code captures with that recording. The revised video shows only the app and the VS Code window, with no added titles, captions, decorative graphics or music. Four seconds of detected silent pauses were removed to produce a 2:58.5 video; the voice remains at its original speed, and the original input file was preserved. No replacement speech was synthesized.
+
+## Final Key decisions review
+
+After receiving explanations of the technologies, the student requested suggested README decisions for verification. Codex drafted five explanations covering Expo/Router, Redux Toolkit/RTK Query, explicit offline snapshots, separate credential storage and country-code navigation. The student explicitly approved those suggested explanations and asked to finalize the project. Codex applied that approved wording to the README. These paragraphs were AI-assisted and student-reviewed; the record does not claim they were independently written by the student. The student also supplied the voice used in the final narrated video.

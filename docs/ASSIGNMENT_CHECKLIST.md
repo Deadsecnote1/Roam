@@ -59,14 +59,14 @@ For a full process restart while retaining app data, an installed standalone bui
 
 ## Submission tasks
 
-- [ ] Create/publish the public GitHub repository and push the existing feature history without squashing it into one commit.
+- [x] Repository created and existing feature history pushed to `https://github.com/Deadsecnote1/Roam` without squashing.
 - [x] Genuine feature/fix/documentation history retained; review and dependency fixes committed on 13 December after the 10 December implementation. Keep any further work as real commits.
-- [ ] Rewrite at least three Key decisions in your own words and verify every setup instruction.
-- [ ] Review the AI usage record; retain the real student correction and add any further personal corrections.
+- [x] Student reviewed and approved five suggested Key decisions; approved wording is in README and AI assistance is disclosed. Fresh-checkout setup was verified.
+- [x] AI usage record updated with the real student correction, reviewed decisions and student-supplied narration; no independent authorship or extra personal corrections are invented.
 - [x] Capture Login, Home, Details, Favourites and offline-twist screenshots from the emulator.
-- [ ] Record an app-flow demonstration around one minute and a narrated code walkthrough around two minutes, total no more than three minutes.
+- [x] Final video prepared with the student’s voice: app flow plus code walkthrough, 2:58.5 total. Upload remains a separate step.
 - [x] Confirm a clean clone installs and runs using the README.
-- [ ] Upload repository/video links to the course's submission channel before the deadline.
+- [ ] Upload the video and submit repository/video links through the course portal; acceptance after the stated deadline is unverified.
 - [ ] Optional: build and attach a release APK to a GitHub release.
 
 ## Marking priorities
