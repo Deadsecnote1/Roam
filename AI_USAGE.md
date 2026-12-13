@@ -73,3 +73,7 @@ The student supplied their own recorded narration. At their request, Codex used 
 ## Final Key decisions review
 
 After receiving explanations of the technologies, the student requested suggested README decisions for verification. Codex drafted five explanations covering Expo/Router, Redux Toolkit/RTK Query, explicit offline snapshots, separate credential storage and country-code navigation. The student explicitly approved those suggested explanations and asked to finalize the project. Codex applied that approved wording to the README. These paragraphs were AI-assisted and student-reviewed; the record does not claim they were independently written by the student. The student also supplied the voice used in the final narrated video.
+
+## Student-supplied decision explanations
+
+The student subsequently supplied three rewritten explanations covering Expo/Router, Redux Toolkit/RTK Query and storage. Codex preserved that wording in the README with small technical edits: SecureStore uses operating-system-protected encrypted storage, but hardware-backed protection is not guaranteed on every device; offline access covers previously downloaded data rather than first-time authentication or registration. The wording about restart restoration refers to saved data, not restoring an exact navigation position. The earlier AI-assisted examples and drafting history remain disclosed.

@@ -61,7 +61,7 @@ For a full process restart while retaining app data, an installed standalone bui
 
 - [x] Repository created and existing feature history pushed to `https://github.com/Deadsecnote1/Roam` without squashing.
 - [x] Genuine feature/fix/documentation history retained; review and dependency fixes committed on 13 December after the 10 December implementation. Keep any further work as real commits.
-- [x] Student reviewed and approved five suggested Key decisions; approved wording is in README and AI assistance is disclosed. Fresh-checkout setup was verified.
+- [x] Student supplied three rewritten Key decisions; their wording is in README with minor technical edits and AI assistance disclosed. Fresh-checkout setup was verified.
 - [x] AI usage record updated with the real student correction, reviewed decisions and student-supplied narration; no independent authorship or extra personal corrections are invented.
 - [x] Capture Login, Home, Details, Favourites and offline-twist screenshots from the emulator.
 - [x] Final video prepared with the student’s voice: app flow plus code walkthrough, 2:58.5 total. Upload remains a separate step.

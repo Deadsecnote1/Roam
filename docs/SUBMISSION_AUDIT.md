@@ -17,7 +17,7 @@ Review completed locally on 13 December 2026. The brief's deadline is 13 Decembe
 
 ## Final preparation update — 14 December 2026
 
-- The student reviewed and approved five suggested Key decisions explanations. Their AI-assisted drafting and the approval are disclosed in `AI_USAGE.md`; no independent authorship is claimed.
+- The student supplied three rewritten Key decisions after reviewing AI-assisted examples. Their wording is in the README with minor technical edits; the assistance and drafting history are disclosed in `AI_USAGE.md`.
 - The existing feature history was pushed to [Deadsecnote1/Roam](https://github.com/Deadsecnote1/Roam). The local and remote commit matched when checked after the student's push.
 - The student supplied their voice recording. The final video was aligned to that narration and verified at **2:58.5**, with plain Android and VS Code footage and an AAC audio track. Four seconds of detected pauses were removed; the original audio was preserved.
 - The local video is prepared. Its upload and share permissions, the final portal submission, and portal acceptance remain unverified. The stated deadline has passed; the portal or lecturer determines acceptance.

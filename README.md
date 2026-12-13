@@ -134,23 +134,15 @@ Authentication uses **[DummyJSON](https://dummyjson.com/docs/auth)** as required
 
 ### 1. Expo and Expo Router
 
-I chose Expo because I started without an existing React Native project and wanted a simpler development setup on Linux. Expo helped me build and test Roam on an Android emulator. Expo Router manages the login screens, bottom tabs and country details routes. Protected routes keep the main app accessible only when a user is signed in.
+I went with Expo because it simplified setup and testing on Linux. Expo Router handles all navigation — login screens, bottom tabs, and the country details screen.
 
 ### 2. Redux Toolkit and RTK Query
 
-Roam needs shared state because saving a country in Explore or Details must also update Favourites. Redux Toolkit keeps these screens consistent. RTK Query handles country API requests, loading states, errors and refreshing data, so I do not need to implement the same request logic separately in each screen.
+Redux Toolkit keeps a single source of truth so every screen shares the same favourites list — tapping "Save" on the France details screen immediately reflects in Favourites. RTK Query manages the country data fetching, including loading states, error handling, and cache invalidation when data needs refreshing.
 
-### 3. Saving offline data separately from the API cache
+### 3. Different storage methods
 
-The API cache alone does not guarantee that downloaded data survives closing the app. Roam therefore saves the country catalogue, complete favourite records and theme preference to AsyncStorage. At startup, it restores this information before showing the screens. This allows users to browse downloaded countries and open saved details without internet.
-
-### 4. Different storage for credentials and country data
-
-Login tokens are credentials, so Roam stores them using SecureStore. Public country information and preferences use AsyncStorage instead. Passwords are not saved. Favourites are grouped by user ID so different accounts have separate wishlists on the same device.
-
-### 5. Passing a country code to Details
-
-Navigation passes only a country code, such as `FRA`, instead of the complete country object. The Details screen uses that code to load its own information. When offline, it resolves the same code from saved data, keeping navigation independent of where the data comes from.
+AsyncStorage persists non-sensitive data — downloaded countries, favourites, and the selected theme — so the app restores this data after a restart. Login tokens go in SecureStore instead, since they need encrypted storage protected by the operating system. This split keeps downloaded countries and favourites usable offline while keeping credentials protected.
 
 ## Checks
 
@@ -191,7 +183,7 @@ See [native test results](docs/VERIFICATION.md) for process-restart evidence and
 
 The repository includes separate setup, auth, country-data, offline-persistence, UI, fixes, and documentation commits. The first implementation was created in one working session; the timestamps are real. Additional review, emulator verification, and improvements should be committed as they happen across the remaining assignment period. Do not fabricate dates or rewrite history to suggest work happened earlier.
 
-The repository is available at [Deadsecnote1/Roam](https://github.com/Deadsecnote1/Roam). The student reviewed and approved the five explanations above; their AI-assisted drafting is disclosed in `AI_USAGE.md`. The narrated demonstration has been prepared at **2:58.5**. Upload the video to a shareable location, verify its viewing permissions, and submit the repository and video links through the course portal. Portal submission has not been verified. A release APK is optional.
+The repository is available at [Deadsecnote1/Roam](https://github.com/Deadsecnote1/Roam). The student supplied the three explanations above after reviewing AI-assisted examples; minor technical edits and the drafting history are disclosed in `AI_USAGE.md`. The narrated demonstration has been prepared at **2:58.5**. Upload the video to a shareable location, verify its viewing permissions, and submit the repository and video links through the course portal. Portal submission has not been verified. A release APK is optional.
 
 To build an optional Android APK with Expo's build service after configuring your own Expo account/project:
 
