@@ -59,3 +59,9 @@ A fresh review on 13 December found that Expo’s recommended Expo/Router versio
 Codex later investigated emulator responsiveness: a host-level NVIDIA check confirmed the driver was loaded and usable, while emulator logs showed a software-renderer fallback. A NVIDIA-specific hardware launch option was added, with Vulkan and Quick Boot snapshots disabled for this workaround. The emulator then identified the RTX 3050 renderer, and login/registration controls responded in a short native test. This is not a long-term stability or comparative performance benchmark; system drivers were not changed.
 
 A follow-up screenshot showed that the terminal launcher omitted the Qt X11 setting used in the successful test service. Codex corrected the launch command to include `QT_QPA_PLATFORM=xcb`. The running emulator reported completed boot and NVIDIA graphics initialization despite an earlier compatibility message.
+
+## Silent video preparation
+
+At the student’s request, Codex captured the real Android app flow and an isolated window of the installed VS Code, edited the captures into a silent 2:55 video, and prepared a timestamped voiceover script and optional subtitles. The app footage includes demo sign-in, saving France, a full process stop/reopen with emulator networking disabled, offline details, and a separate Profile/theme shot. Waits and transitions were edited for timing; the app screens, code and terminal check results are real captures. A timing mismatch caught during review was corrected before delivery.
+
+The recording and narration draft are AI-assisted. The student must add their own voice, review and understand the explanations, and export the final narrated video within three minutes. No student narration or completed narrated submission is claimed. The narration cues are preserved in `docs/VIDEO_VOICEOVER.txt`.

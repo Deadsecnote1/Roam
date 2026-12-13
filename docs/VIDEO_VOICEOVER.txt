@@ -1,0 +1,81 @@
+ROAM — TIMED VOICEOVER
+Silent video duration: 2 minutes 55 seconds. Add your own voice; keep the finished export under 3 minutes.
+Read only the narration. The visual descriptions are cues. Rephrase anything you do not understand before submitting.
+
+00:00–00:10 | Sign in
+VISUAL: Real Android Login → demo sign-in → Emily's home.
+SAY: “This is Roam, my offline-first country discovery app. My index number is 234203.”
+
+00:10–00:20 | Discover France
+VISUAL: Search France and open its details.
+SAY: “Users can search countries and open their details. Each country has useful facts, including its capital and region.”
+
+00:20–00:28 | Save a country
+VISUAL: Add France and open Favourites.
+SAY: “I’ll save France. The favourites screen immediately reflects this change because the screens share Redux state.”
+
+00:28–00:34 | Favourites
+VISUAL: Saved countries on the device.
+SAY: “Complete saved country records remain on this device for offline use.”
+
+00:34–00:48 | Offline restart
+VISUAL: Offline banner, full app stop, reopening, and restored favourites.
+SAY: “Now internet is disabled and the app is fully stopped and reopened. The session and favourites restore from device storage. The banner shows that Roam is offline.”
+
+00:48–00:54 | Offline details
+VISUAL: France details load with internet disabled.
+SAY: “France’s details still open without an internet connection.”
+
+00:54–01:00 | Reconnect and theme
+VISUAL: Restore connectivity and show Profile in dark mode.
+SAY: “Reconnecting refreshes country data. Dark mode is the remembered bonus feature.”
+
+01:00–01:12 | Protected routes
+VISUAL: src/app/_layout.tsx, highlighted Stack.Protected blocks.
+SAY: “Roam uses React Native, TypeScript and Expo. Expo Router separates authentication screens from the protected main app, depending on whether a user is signed in.”
+
+01:12–01:20 | Country API
+VISUAL: countriesApi.ts, createApi and getCountries.
+SAY: “RTK Query manages country requests and their status. The API adapter normalizes responses for the screens.”
+
+01:20–01:30 | Offline details branch
+VISUAL: countriesApi.ts, getCountry and connectivity condition.
+SAY: “Details receives a country code. When offline, this branch returns the saved record instead of making a network request.”
+
+01:30–01:40 | Favourites reducer
+VISUAL: favouritesSlice.ts, favouriteToggled.
+SAY: “This reducer toggles complete country records. They are grouped by user ID, keeping each account’s wishlist separate.”
+
+01:40–01:52 | Save changes
+VISUAL: store.ts, listener and saveSnapshot.
+SAY: “The listener reacts to country, favourite and theme changes. It saves a snapshot to device storage and reports any storage failure.”
+
+01:52–02:05 | Restore on startup
+VISUAL: store.ts, bootstrap and restoration actions.
+SAY: “At startup, bootstrap loads the snapshot and restores the catalogue, favourites and theme, followed by the secure session. This makes offline access survive a full app restart.”
+
+02:05–02:18 | Reconnect
+VISUAL: AppProvider.tsx, NetInfo and invalidateTags.
+SAY: “NetInfo detects connectivity changes. Returning online invalidates the country query tags, triggering fresh requests. Country requests are skipped while offline.”
+
+02:18–02:33 | Secure credentials
+VISUAL: session.ts, SecureStore writes and deletion.
+SAY: “Login tokens use SecureStore because they are credentials. Logout deletes these keys. Public country data uses AsyncStorage instead. Passwords are not saved.”
+
+02:33–02:43 | Form validation
+VISUAL: validation.ts, email, password length and matching confirmation.
+SAY: “Zod validates form inputs, including required fields, email format, password length and matching password confirmation.”
+
+02:43–02:50 | Offline test
+VISUAL: offline.test.ts, fresh store and restoration assertions.
+SAY: “This test creates a fresh store and checks that persisted information restores correctly.”
+
+02:50–02:55 | Check results
+VISUAL: Real VS Code terminal check output.
+SAY: “All 21 tests, TypeScript and lint pass. Thank you.”
+
+RECORDING NOTES
+• The video is edited for timing from real Android and VS Code captures; long waits may be shortened.
+• It has no voice track. Add your own narration in Shotcut or another video editor.
+• Start your voice track at 00:00 and leave the video timing unchanged.
+• These narration notes are AI-assisted. Review and explain the code in your own understanding.
